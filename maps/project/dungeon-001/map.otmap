@@ -1,0 +1,6 @@
+otmap 1
+items client
+size 32768 32768
+description "Dungeon 001 - isolated map format and tile validation"
+spawnformat separate
+town 1 "Test Haven" temple=32015,32027,7
