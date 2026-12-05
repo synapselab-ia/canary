@@ -17,3 +17,7 @@ docker/**/*.yml text eol=lf
 docker/**/*.yaml text eol=lf
 docker/**/*.md text eol=lf
 docker/**/*.dist text eol=lf
+
+# OTS Creator writes canonical LF-terminated text maps.
+*.otmap text eol=lf
+*.sector text eol=lf
