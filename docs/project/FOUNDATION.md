@@ -30,3 +30,7 @@ All project work uses `development` or task branches derived from it. Preserve u
 ## Original-world mandate (operator decision, 2026-12-05)
 
 All playable geography, cities, dungeons, lore and visual direction must be original. The global Tibia map and Dungeon 001 are retired from project development. Do not import or adapt their layouts. Keep the separate recreational reference server and upstream code/history intact. Use a dedicated original datapack, database and map workspace; do not start the retired development stack. Existing core mechanics and temporary client assets are technical dependencies only, not approved final creative content. Establish asset provenance, licenses and replacement plans before distribution. Next phase: art direction before new playable geography.
+
+## Compatible asset strategy (operator clarification, 2026-12-05)
+
+Original world design does not require recreating every graphical component. Study the existing 1511 asset library, preserve its spatial and visual grammar, curate compatible existing assets for local prototyping, and create new assets only to meet identified needs. Reuse in a distributed product requires verified rights; original or licensed alternatives are required otherwise. No proprietary asset commits. Keep existing IDs and behavior stable, use isolated asset copies for tests, and validate actual sprite families, scale, anchors, flags and composition before producing new art. No mandatory global resolution increase or engine rewrite.
