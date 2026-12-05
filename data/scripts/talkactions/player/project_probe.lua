@@ -38,3 +38,50 @@ end
 
 dungeonCheck:groupType("normal")
 dungeonCheck:register()
+
+-- Bounded search for a free, sector-aligned area. Read-only, no map changes.
+local dungeonFind = TalkAction("!dungeonfind")
+local candidates = {
+	{40000, 40000},
+	{40032, 40000},
+	{48000, 48000},
+	{48032, 48000},
+}
+local lastSearch = 0
+
+local function sectorIsEmpty(baseX, baseY)
+	for z = 0, 15 do
+		for y = baseY, baseY + 31 do
+			for x = baseX, baseX + 31 do
+				if Tile(Position(x, y, z)) then
+					return false
+				end
+			end
+		end
+	end
+	return true
+end
+
+function dungeonFind.onSay(player, words, param)
+	local now = os.time()
+	if now - lastSearch < 10 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON FIND] Try again in 10 seconds.")
+		return true
+	end
+	lastSearch = now
+	for _, candidate in ipairs(candidates) do
+		local x, y = candidate[1], candidate[2]
+		if sectorIsEmpty(x, y) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format(
+				"[DUNGEON FIND] FREE sector: %d, %d | Occupied tiles: 0",
+				x, y
+			))
+			return true
+		end
+	end
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON FIND] No free candidate found.")
+	return true
+end
+
+dungeonFind:groupType("normal")
+dungeonFind:register()
