@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1.7
+# Separate from upstream CI and published-image quickstart.
+FROM ubuntu:24.04 AS build
+ENV DEBIAN_FRONTEND=noninteractive VCPKG_ROOT=/opt/vcpkg VCPKG_DEFAULT_TRIPLET=x64-linux VCPKG_BINARY_SOURCES=clear;files,/root/.cache/vcpkg/archives,readwrite
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake ninja-build git curl zip unzip tar ca-certificates \
+    pkg-config autoconf automake libtool python3 glibc-tools \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /srv
+COPY vcpkg.json vcpkg-configuration.json ./
+COPY cmake ./cmake
+RUN git clone https://github.com/microsoft/vcpkg.git /opt/vcpkg && \
+    git -C /opt/vcpkg checkout "$(python3 -c 'import json; print(json.load(open("vcpkg.json"))["builtin-baseline"])')" && \
+    /opt/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+ARG BUILD_JOBS=2
+ENV CMAKE_BUILD_PARALLEL_LEVEL=${BUILD_JOBS} VCPKG_MAX_CONCURRENCY=${BUILD_JOBS}
+RUN --mount=type=cache,target=/root/.cache/vcpkg/archives,sharing=locked \
+    --mount=type=cache,target=/opt/vcpkg/downloads,sharing=locked \
+    /opt/vcpkg/vcpkg install --triplet=x64-linux --host-triplet=x64-linux --x-install-root=/srv/vcpkg_installed
+COPY src ./src
+COPY tests ./tests
+COPY CMakeLists.txt CMakePresets.json ./
+RUN cmake --preset linux-release -DTOGGLE_BIN_FOLDER=ON -DVCPKG_MANIFEST_INSTALL=OFF \
+    -DVCPKG_INSTALLED_DIR=/srv/vcpkg_installed -DVCPKG_TARGET_TRIPLET=x64-linux \
+    -DOPTIONS_ENABLE_IPO=OFF -DOPTIONS_ENABLE_SCCACHE=OFF && \
+    cmake --build --preset linux-release --target canary --parallel "${BUILD_JOBS}"
+
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
+RUN apt-get update && apt-get install -y --no-install-recommends mariadb-client curl ca-certificates tzdata \
+    && rm -rf /var/lib/apt/lists/*
+ARG SOURCE_REVISION=unknown
+LABEL org.opencontainers.image.revision="${SOURCE_REVISION}"
+WORKDIR /canary
+COPY --from=build /srv/build/linux-release/bin/canary /bin/canary
+COPY LICENSE schema.sql key.pem /canary/
+COPY data /canary/data
+COPY data-canary /canary/data-canary
+COPY data-otservbr-global /canary/data-otservbr-global
+COPY config.lua.dist /canary/config.lua
+COPY docker/data/01-test_account.sql docker/data/02-test_account_players.sql /canary/
+COPY --chmod=755 docker/data/start.sh /canary/start.sh
+VOLUME ["/data"]
+ENTRYPOINT ["/canary/start.sh"]
