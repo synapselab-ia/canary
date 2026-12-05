@@ -171,3 +171,5 @@ Operator uploaded item_100.otobj privately. ZIP read successfully: manifest.json
 ## Recreational reference server reminder
 
 Operator wishes to play the independent reference OT while developing the original game in another chat. From C:\MMORPG\canary\docker use plain `docker compose up -d --no-build` and `docker compose ps` for the recreational stack only. OTClient 1525, http://127.0.0.1:8088/login, port 8088, HTTP login checked; existing local accounts and progress should persist if original volumes and containers were preserved. Do not start retired docker-compose.project.yml. No original-world creative or runtime changes requested in this turn; actual local startup not yet confirmed.
+
+- Recreational OT: operator reports connection hanging after attempting to return to 15.25. Stage of failure (HTTP login versus character selection/game connection) not yet known. Verify explicit URL 8088/login, version 1525, HTTP login, reference docker compose ps and server/login-server logs, TCP 8088 and 7172. Do not reinstall, delete volumes or restart retired development stack. No local execution confirmed and no changes to game configuration in this turn.
