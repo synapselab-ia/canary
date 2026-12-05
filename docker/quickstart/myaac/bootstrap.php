@@ -332,6 +332,12 @@ function finish_myaac_install(PDO $pdo): void
 	}
 
 	foreach ([17, 20, 22, 27, 30, 31, 45] as $migration) {
+		// Fresh MyAAC schemas may omit the legacy monsters table entirely.
+		// Migration 31 only upgrades that table; it is not needed when absent.
+		if ($migration === 31 && !table_exists($pdo, 'myaac_monsters')) {
+			echo "Skipping legacy monsters migration (31): table not present in installed schema.\n";
+			continue;
+		}
 		$path = SYSTEM . "migrations/{$migration}.php";
 		if (is_file($path)) {
 			require $path;
