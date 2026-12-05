@@ -1,0 +1,23 @@
+# Local development only. Keep all published ports on the loopback interface.
+# Requires Docker Compose >= 2.24.4 (!override).
+services:
+  server:
+    image: ghcr.io/opentibiabr/canary:3.6.1
+    environment:
+      CANARY_SERVER_IP: "127.0.0.1"
+      OT_SERVER_IP: "127.0.0.1"
+    ports: !override
+      - '127.0.0.1:${CANARY_LOGIN_PORT:-7171}:${CANARY_LOGIN_PORT:-7171}'
+      - '127.0.0.1:${CANARY_GAME_PORT:-7172}:${CANARY_GAME_PORT:-7172}'
+      - '127.0.0.1:${CANARY_STATUS_PORT:-7173}:${CANARY_STATUS_PORT:-7173}'
+  myaac:
+    environment:
+      CANARY_SERVER_IP: "127.0.0.1"
+      MYAAC_SITE_URL: "http://localhost:${MYAAC_HTTP_PORT:-8080}"
+    ports: !override
+      - '127.0.0.1:${MYAAC_HTTP_PORT:-8080}:80'
+  login-server:
+    environment:
+      SERVER_IP: "127.0.0.1"
+    ports: !override
+      - '127.0.0.1:${LOGIN_HTTP_PORT:-8088}:${LOGIN_HTTP_PORT:-8088}'
