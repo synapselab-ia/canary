@@ -26,3 +26,7 @@ All project work uses `development` or task branches derived from it. Preserve u
 - Prefer Lua extensions before modifying the C++ engine. Server is authoritative for gameplay and persistence.
 - Never commit credentials or proprietary assets without permission. Forks are public; treat all committed content as public.
 - Do not expose development ports to the public internet. Do not delete database volumes without an explicit backup and approval.
+
+## Original-world mandate (operator decision, 2026-12-05)
+
+All playable geography, cities, dungeons, lore and visual direction must be original. The global Tibia map and Dungeon 001 are retired from project development. Do not import or adapt their layouts. Keep the separate recreational reference server and upstream code/history intact. Use a dedicated original datapack, database and map workspace; do not start the retired development stack. Existing core mechanics and temporary client assets are technical dependencies only, not approved final creative content. Establish asset provenance, licenses and replacement plans before distribution. Next phase: art direction before new playable geography.
