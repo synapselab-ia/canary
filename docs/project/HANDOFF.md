@@ -1,0 +1,48 @@
+# Project handoff / current state
+
+Updated 2026-12-05. Read this file and FOUNDATION.md before continuing work. Inspect current branch and commits before relying on this snapshot.
+
+## Repositories and working rules
+
+- Server: https://github.com/synapselab-ia/canary/tree/development
+- Client: https://github.com/synapselab-ia/otclient/tree/development
+- Map tooling: https://github.com/synapselab-ia/ots-creator/tree/development
+- Preserve default upstream branches. Use isolated task branches for concurrent work and integrate reviewed changes into development; no force-push or conflicting edits.
+- Read repository AGENTS.md and relevant project documentation. Use GPT-assisted small, reversible commits. Codex is optional, not required; explain concrete need and alternatives before recommending it.
+- All forks are public. Do not commit secrets, proprietary client assets, private design documents, local machine data, or runtime configuration containing credentials. No public deployment of the local quickstart.
+- The operator is not a programmer; provide exact PowerShell commands, working directories, expected outputs and stop conditions. Do not claim a local test ran unless the operator supplies results or a tool actually runs it.
+
+## Completed and validated
+
+- Windows AMD64; Git and Docker Desktop installed, hello-world succeeded.
+- All three forks and development branches created; server baseline fe0f932c380583871ce640a32628d397d3fa02ff; client baseline 4955a3fa22d5f5456ec6c658187fd2901545b750; editor baseline f82e3ebd789b46665c451752fadb61e75f8a7639.
+- Local server, database, login service and MyAAC started. Host ports bound to 127.0.0.1, database internal only.
+- MyAAC bootstrap migration 31 fixed and operator confirmed the site loads; status DNS/port fix validated by Players Online: 0.
+- Official OTClient 4.2 Windows DirectX release used. Client launches with source checkout as working directory; assets installed, character list and in-game rendering shown. Operator reports gameplay working normally. Individual combat/persistence test evidence not recorded.
+- No custom gameplay, procedural map exporter or editor integration implemented yet.
+
+## Server commits
+
+- a4262a5: initial foundation document.
+- d2ccaab: local-only Docker override and Canary tag.
+- b603886: skip legacy MyAAC monsters migration when table absent.
+- 1ada52b: MyAAC status checks use internal server DNS and status port.
+
+## Local operation (Windows)
+
+Root: C:\MMORPG. Repositories: canary, otclient, ots-creator. Client executable archive extracted separately in client-runtime.
+Server PowerShell directory: C:\MMORPG\canary\docker.
+Use docker compose ps, docker compose logs --tail=50 server and docker compose logs --tail=50 myaac to diagnose. Website http://127.0.0.1:8080, login endpoint http://127.0.0.1:8088/login. Never publish these development services to the internet. Do not delete DB volumes.
+Client executable must be launched with C:\MMORPG\otclient as working directory (init.lua must be discoverable); check actual executable path. Client protocol 1525 for the current reference stack. Keep downloaded assets out of Git.
+
+## Critical blocker and next work
+
+1. The official image tagged 3.6.1 reports Canary 3.6.1 but supports protocol 15.25. The selected source tag v3.6.1 defines CLIENT_VERSION = 1511 in src/core.hpp; upstream main inspected defines 1525. Image labels did not identify a source commit. Do not assume image and source match, or treat the tag as an immutable version. Record image digest and establish a verified source/runtime pair (prefer controlled build from a pinned commit). Keep current reference stack available and do not risk its database. Official Dockerfile build requires package-cache credentials; investigate safe no-credential build or verified CI artifact. No tokens requested from user.
+2. Establish a separate local development environment and repeatable code-to-runtime workflow; git pull alone does not change the precompiled runtime. Prove a minimal Lua change in game and persistence; separate reference stack from experiments.
+3. Pin remaining dependencies (MyAAC develop and login-server latest are rolling); audit security and asset licensing.
+4. Validate OTS Creator with actual asset IDs and OTBM import/export, before building AI map generation. No local editor/MCP access assumed.
+5. Define MVP/GDD and mechanics with operator approval. Prefer server-authoritative Lua extensions and small tests before C++/client changes.
+
+## Handoff procedure
+
+At each validated milestone, update project status, record commit hashes, tests and failures, next action, and any changed commands. A new chat can resume by reading this file, FOUNDATION.md, AGENTS.md and current Git history. Do not infer unrecorded design decisions or local environment changes. Coordinate task ownership before concurrent edits.
