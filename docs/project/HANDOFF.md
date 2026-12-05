@@ -46,3 +46,13 @@ Client executable must be launched with C:\MMORPG\otclient as working directory 
 ## Handoff procedure
 
 At each validated milestone, update project status, record commit hashes, tests and failures, next action, and any changed commands. A new chat can resume by reading this file, FOUNDATION.md, AGENTS.md and current Git history. Do not infer unrecorded design decisions or local environment changes. Coordinate task ownership before concurrent edits.
+
+## Source-build experiment (2026-12-05)
+
+Added a separate, unvalidated development stack, leaving the original otbr quickstart unchanged:
+- a6e8c67: docker/Dockerfile.project, credential-free local C++ build from repository source and pinned vcpkg baseline.
+- 5f9bff6: Dockerfile-specific build-context allowlist.
+- 3a3c7cf: docker/docker-compose.project.yml, independent mmorpg-dev project and database volumes, loopback game port 7272 and HTTP login 8188. Uses already downloaded login-server image, no MyAAC for this initial experiment.
+- Source protocol remains 1511 by design; reference server remains 1525. No claim that reference image matches source.
+- Build first, then start isolated services only after compilation succeeds. PowerShell from C:\MMORPG\canary\docker: `$env:CANARY_SOURCE_REVISION = git rev-parse HEAD`; `docker compose -f docker-compose.project.yml config --quiet`; `docker compose -f docker-compose.project.yml build server`. Use a clean source checkout; no credentials required. First build downloads public build dependencies and may consume substantial disk/RAM/CPU. Do not delete original volumes.
+- Pending: actual compilation, startup, login with 1511 assets, verification of source revision and test script change. Build limited to two concurrent jobs. No runtime tests performed by assistant.
