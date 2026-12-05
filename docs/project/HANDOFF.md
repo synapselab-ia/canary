@@ -59,7 +59,7 @@ Added a separate development stack (initial build and startup now validated), le
 - Operator verified TCP port 7272 and queried both HTTP login endpoints: 8088 advertises OpenTibiaBR Canary / 7172; 8188 advertises MMORPG Development / 7272.
 - OTClient 1511 initially received the reference world's character list because the server URL still contained 8088 even when the separate port field was 8188. The explicit URL port takes precedence in EnterGame.tryHttpLogin. Operator confirmed the correction succeeded. Correct development URL: http://127.0.0.1:8188/login, port field 8188, protocol 1511, HTTP login checked. Reference URL stays http://127.0.0.1:8088/login, protocol 1525.
 - Client supports `--user-dir=C:\\MMORPG\\profiles\\development` according to source; independent simultaneous processes not yet confirmed. Launch executable C:\\MMORPG\\client-runtime\\otclient_dx_x64.exe with working directory C:\\MMORPG\\otclient.
-- Pending: inspect built image source-revision label, confirm combat and persistence on development stack, validate automated incremental deployment, then validate map editor. Reference stack has experimental local configuration changes (spell learning, rates, reload, free quests); these are not project gameplay rules and not committed. No direct local runtime execution by assistant.
+- Pending: inspect built image source-revision label, confirm combat and persistence on development stack, validate map editor and map round-trip. Reference stack has experimental local configuration changes (spell learning, rates, reload, free quests); these are not project gameplay rules and not committed. No direct local runtime execution by assistant.
 
 ## Lua deployment smoke test (v1 validated)
 
@@ -69,9 +69,11 @@ Added a separate development stack (initial build and startup now validated), le
 
 - Operator screenshot confirms the exact v1 response in game: Druid 1, level 500, position 32352, 32226, 7. GitHub-to-runtime Lua deployment and in-world login validated. Persistence and combat not independently verified.
 
-## Guarded Lua updater (pending validation)
+## Guarded Lua updater (operator validated)
 
 - b57fd78 adds docker/update-project-lua.ps1: checks clean development branch, fast-forward pulls, targets only mmorpg-dev, copies explicit allowlisted project Lua files, restarts only the development server. No C++ rebuild or volume deletion.
 - 4a63e06 changes smoke marker to v2 to demonstrate the updater applies new code.
 - Initial installation: log out, then from C:\MMORPG\canary\docker run `git pull --ff-only origin development` and `.\update-project-lua.ps1`. Stop on errors. On future updates run the script from this directory. Check the server online log and !devcheck v2 after logging in.
 - Updater only deploys the smoke file today; expand the allowlist deliberately. It does not handle deleted files, maps, C++, client changes or DB migrations. Files remain in container writable layer; rerun after recreation or establish persistent deployment. Script not executed by assistant.
+
+- Operator reported successful updater test after PowerShell initially blocked unsigned scripts. Session-only `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` resolved the reported issue. No permanent execution policy change or elevated privileges required. Next: inspect OTS Creator setup and prove map round-trip in an isolated test before replacing any world.
