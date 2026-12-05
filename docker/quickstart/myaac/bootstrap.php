@@ -270,15 +270,21 @@ function finish_myaac_install(PDO $pdo): void
 {
 	global $cache, $config, $db, $eloquentConnection, $hooks, $locale, $ots, $twig;
 
-	if (myaac_quickstart_installed($pdo)) {
-		echo "MyAAC quickstart already installed.\n";
-		return;
-	}
-
 	require_once '/var/www/html/common.php';
 	require_once SYSTEM . 'functions.php';
 	require_once BASE . 'install/includes/locale.php';
 	require_once SYSTEM . 'init.php';
+
+	// MyAAC runs in its own container. Use Docker DNS for status queries,
+	// while retaining the advertised loopback address for Windows clients.
+	$statusSettings = \MyAAC\Settings::getInstance();
+	$statusSettings->updateInDatabase('core', 'status_ip', env_value('MYAAC_STATUS_HOST', 'server'));
+	$statusSettings->updateInDatabase('core', 'status_port', env_value('CANARY_STATUS_PORT', '7173'));
+
+	if (myaac_quickstart_installed($pdo)) {
+		echo "MyAAC quickstart already installed.\n";
+		return;
+	}
 
 	$adminAccount = env_value('MYAAC_ADMIN_ACCOUNT', 'myaacadmin');
 	$adminEmail = env_value('MYAAC_ADMIN_EMAIL', 'admin@localhost.local');
