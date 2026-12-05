@@ -1,0 +1,28 @@
+# Project foundation
+
+Status: Phase 0; development and local testing only.
+
+## Upstream baselines
+
+| Component | Repository | Base | Commit |
+|---|---|---|---|
+| Server | synapselab-ia/canary | v3.6.1 (15.11) | fe0f932c380583871ce640a32628d397d3fa02ff |
+| Client | synapselab-ia/otclient | 4.2 | 4955a3fa22d5f5456ec6c658187fd2901545b750 |
+| Map editor | synapselab-ia/ots-creator | snapshot 2026-12-04 | f82e3ebd789b46665c451752fadb61e75f8a7639 |
+
+All project work uses `development` or task branches derived from it. Preserve upstream default branches. These baselines are candidates until a successful local login and map round-trip test.
+
+## Phase 0 acceptance criteria
+
+- Install Git and Docker; verify Docker engine.
+- Start a local-only reference server and database; verify the actual runtime protocol and image version. Upstream quickstart defaults to rolling images; do not assume they match the pinned source.
+- Connect OTClient using matching, lawfully obtained assets; verify character login, movement, combat and persistence after restart.
+- Test custom datapack separately from the reference global map; validate editor export and server import.
+- Record repeatable run/build/test steps before implementing gameplay.
+
+## Working rules
+
+- Prefer GPT-assisted repository edits, small reversible commits and explicit tests. Codex is optional when local execution or broader code automation is materially useful; explain why before adopting it.
+- Prefer Lua extensions before modifying the C++ engine. Server is authoritative for gameplay and persistence.
+- Never commit credentials or proprietary assets without permission. Forks are public; treat all committed content as public.
+- Do not expose development ports to the public internet. Do not delete database volumes without an explicit backup and approval.
