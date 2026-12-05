@@ -1,0 +1,70 @@
+# Explicitly select this file with -f. Never replace the reference quickstart.
+name: mmorpg-dev
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: canary_dev
+      MARIADB_USER: canary_dev
+      MARIADB_PASSWORD: canary_dev_local
+      MARIADB_ROOT_PASSWORD: dev_local_root
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  server:
+    image: mmorpg-canary:local
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.project
+      args:
+        BUILD_JOBS: "2"
+        SOURCE_REVISION: "${CANARY_SOURCE_REVISION:-unknown}"
+    environment:
+      CANARY_DB_HOST: db
+      CANARY_DB_NAME: canary_dev
+      CANARY_DB_USER: canary_dev
+      CANARY_DB_PASSWORD: canary_dev_local
+      CANARY_SERVER_NAME: MMORPG Development
+      CANARY_SERVER_IP: 127.0.0.1
+      CANARY_LOGIN_PORT: "7271"
+      CANARY_GAME_PORT: "7272"
+      CANARY_STATUS_PORT: "7273"
+      CANARY_TEST_ACCOUNTS: "true"
+      CANARY_DATA_PACK: data-otservbr-global
+      CANARY_MAP_URL: https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
+    ports:
+      - "127.0.0.1:7272:7272"
+    volumes:
+      - server-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+  login-server:
+    image: opentibiabr/login-server:latest
+    pull_policy: never
+    environment:
+      LOGIN_HTTP_PORT: "8088"
+      LOGIN_GRPC_PORT: "9090"
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_DBNAME: canary_dev
+      MYSQL_USER: canary_dev
+      MYSQL_PASS: canary_dev_local
+      SERVER_NAME: MMORPG Development
+      SERVER_IP: 127.0.0.1
+      SERVER_PORT: "7272"
+      SERVER_LOCATION: BRA
+      RATE_LIMITER_RATE: "2"
+      RATE_LIMITER_BURST: "5"
+    ports:
+      - "127.0.0.1:8188:8088"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db-data:
+  server-data:
