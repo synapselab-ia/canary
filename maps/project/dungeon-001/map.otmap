@@ -1,6 +1,7 @@
 otmap 1
 items client
-size 32768 32768
+otb 3 0
+size 40032 40032
 description "Dungeon 001 - isolated map format and tile validation"
 spawnformat separate
-waypoint "dungeon-001-entry" 32015,32027,7
+waypoint "dungeon-001-entry" 40015,40027,7
