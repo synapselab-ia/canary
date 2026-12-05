@@ -1,3 +1,5 @@
+# RETIRED world-test stack. Do not start for original-world development.
+# Retained for explicit archival shutdown/recovery only; a new project datapack and isolated DB will replace it.
 # Explicitly select this file with -f. Never replace the reference quickstart.
 name: mmorpg-dev
 services:
