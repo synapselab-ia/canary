@@ -77,3 +77,9 @@ Added a separate development stack (initial build and startup now validated), le
 - Updater only deploys the smoke file today; expand the allowlist deliberately. It does not handle deleted files, maps, C++, client changes or DB migrations. Files remain in container writable layer; rerun after recreation or establish persistent deployment. Script not executed by assistant.
 
 - Operator reported successful updater test after PowerShell initially blocked unsigned scripts. Session-only `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` resolved the reported issue. No permanent execution policy change or elevated privileges required. Next: inspect OTS Creator setup and prove map round-trip in an isolated test before replacing any world.
+
+## OTS Creator / first OTMAP prototype (2026-12-05)
+
+- Official portable OTS Creator v3.4.3, SHA256 524b356bb789fd2aa00609492fcab80a03f58245e47f3bf3e9eb5d14544ddd97 matched operator download. Two generic VirusTotal ML detections; no complete security audit. Operator chose to run it. Editor opened and operator confirmed loading 1511 assets at C:\MMORPG\otclient\data\things\1511. Attach data/items/items.xml without items.otb; use client IDs. Exact attachment state not independently verified.
+- a8d9fe0 / 66d93f3: first standalone OTMAP prototype in maps/project/dungeon-001/map.otmap and sectors/1000_1000.sector. 468 tiles, 132 wall placements, 96 PZ tiles, 2 Rat spawn records, floor 7. Candidate item IDs 416 (stone floor), 373 (stone wall), names confirmed in items.xml but appearance and collision not yet tested. Temple 32015,32027,7. No boss or actual gameplay content implemented.
+- Pull development and open map.otmap in editor with 1511 assets. Navigate Ctrl+K to 32015,32015,7. Inspect visuals and flags; export separate OTBM and sidecars outside repo first, reopen to validate. Do not replace the global map or alter database. No direct local MCP access. Server import and round trip pending.
