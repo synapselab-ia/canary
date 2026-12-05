@@ -52,10 +52,22 @@ $settings = New-Object System.Xml.XmlReaderSettings
 $settings.DtdProcessing = [System.Xml.DtdProcessing]::Prohibit
 $settings.XmlResolver = $null
 $readCount = 0
+$normalizedFiles = 0
 foreach ($file in $paths) {
     $reader = $null
+    $textReader = $null
     try {
-        $reader = [System.Xml.XmlReader]::Create($file.FullName,$settings)
+        # Normalize only the two known malformed brush names, in memory.
+        $raw = [System.IO.File]::ReadAllText($file.FullName)
+        $normalized = $raw
+        if ($file.Name -eq 'doodads.xml') {
+            $normalized = $raw.Replace('name="fire, ice, energy & earth shrines"', 'name="fire, ice, energy &amp; earth shrines"')
+        } elseif ($file.Name -eq 'grounds.xml') {
+            $normalized = $raw.Replace('name="lava (rock soil & cave ground)"', 'name="lava (rock soil &amp; cave ground)"')
+        }
+        if ($normalized -cne $raw) { $normalizedFiles++ }
+        $textReader = [System.IO.StringReader]::new($normalized)
+        $reader = [System.Xml.XmlReader]::Create($textReader,$settings)
         $xml = New-Object System.Xml.XmlDocument
         $xml.XmlResolver = $null
         $xml.Load($reader)
@@ -73,6 +85,7 @@ foreach ($file in $paths) {
         $parseErrors.Add([pscustomobject]@{file=$file.Name; error=$_.Exception.Message})
     } finally {
         if ($null -ne $reader) { $reader.Dispose() }
+        if ($null -ne $textReader) { $textReader.Dispose() }
     }
 }
 $missing = @($refs | Where-Object { !$ids.Contains($_) } | Sort-Object)
@@ -87,6 +100,7 @@ $result = [ordered]@{
     xmlFiles = $paths.Count
     parsedFiles = $readCount
     xmlErrors = $parseErrors.Count
+    normalizedFiles = $normalizedFiles
     distinctReferencedIds = $refs.Count
     presentIds = $refs.Count - $missing.Count
     missingIds = $missing.Count
