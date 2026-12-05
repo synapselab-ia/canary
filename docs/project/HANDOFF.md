@@ -49,10 +49,14 @@ At each validated milestone, update project status, record commit hashes, tests 
 
 ## Source-build experiment (2026-12-05)
 
-Added a separate, unvalidated development stack, leaving the original otbr quickstart unchanged:
+Added a separate development stack (initial build and startup now validated), leaving the original otbr quickstart unchanged:
 - a6e8c67: docker/Dockerfile.project, credential-free local C++ build from repository source and pinned vcpkg baseline.
 - 5f9bff6: Dockerfile-specific build-context allowlist.
 - 3a3c7cf: docker/docker-compose.project.yml, independent mmorpg-dev project and database volumes, loopback game port 7272 and HTTP login 8188. Uses already downloaded login-server image, no MyAAC for this initial experiment.
 - Source protocol remains 1511 by design; reference server remains 1525. No claim that reference image matches source.
 - Build first, then start isolated services only after compilation succeeds. PowerShell from C:\MMORPG\canary\docker: `$env:CANARY_SOURCE_REVISION = git rev-parse HEAD`; `docker compose -f docker-compose.project.yml config --quiet`; `docker compose -f docker-compose.project.yml build server`. Use a clean source checkout; no credentials required. First build downloads public build dependencies and may consume substantial disk/RAM/CPU. Do not delete original volumes.
-- Pending: actual compilation, startup, login with 1511 assets, verification of source revision and test script change. Build limited to two concurrent jobs. No runtime tests performed by assistant.
+- Build limited to two concurrent jobs. Operator screenshot confirms successful build in 1463.5 seconds, independent containers and database volumes, and server startup (`MMORPG Development server online!`).
+- Operator verified TCP port 7272 and queried both HTTP login endpoints: 8088 advertises OpenTibiaBR Canary / 7172; 8188 advertises MMORPG Development / 7272.
+- OTClient 1511 initially received the reference world's character list because the server URL still contained 8088 even when the separate port field was 8188. The explicit URL port takes precedence in EnterGame.tryHttpLogin. Operator confirmed the correction succeeded. Correct development URL: http://127.0.0.1:8188/login, port field 8188, protocol 1511, HTTP login checked. Reference URL stays http://127.0.0.1:8088/login, protocol 1525.
+- Client supports `--user-dir=C:\\MMORPG\\profiles\\development` according to source; independent simultaneous processes not yet confirmed. Launch executable C:\\MMORPG\\client-runtime\\otclient_dx_x64.exe with working directory C:\\MMORPG\\otclient.
+- Pending: inspect built image source-revision label, explicitly confirm in-world gameplay and persistence on development stack, prove a minimal GitHub Lua change in game, automate incremental deployment, then validate map editor. Reference stack has experimental local configuration changes (spell learning, rates, reload, free quests); these are not project gameplay rules and not committed. No direct local runtime execution by assistant.
