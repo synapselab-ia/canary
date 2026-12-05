@@ -85,3 +85,49 @@ end
 
 dungeonFind:groupType("normal")
 dungeonFind:register()
+
+-- Temporary local-only map smoke-test navigation. Remove before public gameplay.
+local function insideDungeon(pos)
+	return pos.z == 7 and pos.x >= 40000 and pos.x <= 40031 and pos.y >= 40000 and pos.y <= 40031
+end
+
+local dungeonEnter = TalkAction("!dungeon")
+function dungeonEnter.onSay(player, words, param)
+	local entry = Position(40015, 40027, 7)
+	local tile = Tile(entry)
+	if not tile or not tile:getGround() or tile:getGround():getId() ~= 416 or not tile:hasFlag(TILESTATE_PROTECTIONZONE) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON] Entry not loaded or invalid.")
+		return true
+	end
+	if player:teleportTo(entry) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON] Entered Dungeon 001. Use !dungeonexit to return to your town temple.")
+	else
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON] Teleport failed.")
+	end
+	return true
+end
+dungeonEnter:groupType("normal")
+dungeonEnter:register()
+
+local dungeonExit = TalkAction("!dungeonexit")
+function dungeonExit.onSay(player, words, param)
+	if not insideDungeon(player:getPosition()) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON] You are not inside Dungeon 001.")
+		return true
+	end
+	local town = player:getTown()
+	local destination = town and town:getTemplePosition()
+	local tile = destination and Tile(destination)
+	if not tile or not tile:getGround() or insideDungeon(destination) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON] Invalid return temple. Contact the operator.")
+		return true
+	end
+	if player:teleportTo(destination) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON] Returned to your town temple.")
+	else
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[DUNGEON] Return failed.")
+	end
+	return true
+end
+dungeonExit:groupType("normal")
+dungeonExit:register()
