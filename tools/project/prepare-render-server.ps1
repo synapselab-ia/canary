@@ -54,6 +54,7 @@ foreach ($pair in @(@('house','houses'),@('monster','monsters'),@('npc','npcs'),
 }
 Write-Local (Join-Path $pack 'lib\lib.lua') '-- Render laboratory: no global datapack content.'
 & (Join-Path $PSScriptRoot 'fix-render-quest-catalog.ps1')
+& (Join-Path $PSScriptRoot 'fix-render-storage.ps1')
 # Obtain the exact base config/schema from the compiled image, without starting it.
 $tmp = 'render-inspect-'+[Guid]::NewGuid().ToString('N')
 $null = Docker-Check create --name $tmp --entrypoint /bin/true $image
