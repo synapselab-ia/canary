@@ -20,7 +20,7 @@ function Tool([string]$Name, $Arguments) {
     if ($r.isError) { throw ("Tool {0}: {1}" -f $Name,($r.content.text -join '; ')) }
     return $r
 }
-function Data($Result) {
+function Get-McpResultData($Result) {
     if ($null -ne $Result.structuredContent) { return $Result.structuredContent }
     $t = @($Result.content | Where-Object type -eq 'text')
     if ($t.Count -ne 1) { throw 'Expected JSON tool response.' }
@@ -33,7 +33,7 @@ $available = @( (Rpc 'tools/list' @{}).tools | ForEach-Object name )
 foreach ($n in @('get_status','new_map','draw_batch','render_area','show_in_editor')) {
     if ($n -notin $available) { throw "Required tool unavailable: $n" }
 }
-$s = Data (Tool 'get_status' @{})
+$s = Get-McpResultData (Tool 'get_status' @{})
 $clientRoot = Join-Path $lab 'things\1511'
 $brushPath = Join-Path $lab 'brushes-rme-test.json'
 if (!$s.client -or !([string]$s.client).StartsWith(($clientRoot+'\'),[StringComparison]::OrdinalIgnoreCase) -and $s.client -ne $clientRoot) { throw "Wrong client: $($s.client). Open the isolated art-lab 1511 assets." }
@@ -47,7 +47,7 @@ function P([int]$X,[int]$Y) { @{x=$X;y=$Y;z=7} }
 function RectOp([string]$Kind,[string]$Name,[int]$X1,[int]$Y1,[int]$X2,[int]$Y2) {
     @{kind=$Kind;name=$Name;rect=@{from=(P $X1 $Y1);to=(P $X2 $Y2)}}
 }
-$new = Data (Tool 'new_map' @{width=64;height=64;itemIds='client';description='Art Lab 001 - disposable composition study'})
+$new = Get-McpResultData (Tool 'new_map' @{width=64;height=64;itemIds='client';description='Art Lab 001 - disposable composition study'})
 $id = [int]$new.id
 if ($id -le 0 -or $new.itemIds -ne 'client') { throw 'Could not verify newly created map ID. Do not continue.' }
 Write-Host "New isolated map: $id"
