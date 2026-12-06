@@ -74,6 +74,8 @@ $crate = Select-Brush doodad @('crate','wooden crate','crates','boxes') -Optiona
 $barrel = Select-Brush doodad @('barrel','barrels') -Optional
 $table = Select-Brush table @('wooden table','table','wood table') -Optional
 $carpet = Select-Brush carpet @('red carpet','blue carpet','carpet (red)') -Optional
+$fountain = Select-Brush doodad @('fountain','stone fountain','water fountain') -Optional
+$hedge = Select-Brush doodad @('hedge','small hedge','bushes','bush') -Optional
 function P([int]$x,[int]$y) { @{x=$x;y=$y;z=7} }
 function R([int]$x1,[int]$y1,[int]$x2,[int]$y2) { @{x1=$x1;y1=$y1;x2=$x2;y2=$y2} }
 function Rect([string]$kind,[string]$name,$r) {
@@ -205,6 +207,24 @@ try {
     )
     $farmOps=@(for ($x=12;$x -le 24;$x+=4) { Rect ground $dirt (R $x 137 ($x+1) 150) })
     Paint 'farmland' $farmOps
+    # Open market stalls, set back from the thoroughfare; narrow alleys separate their footprints.
+    $stallPlots=@((R 118 104 122 107),(R 126 104 130 107),(R 126 113 130 116),(R 119 109 122 112))
+    Paint 'market courtyard and stalls' @(
+        (Rect ground $paving (R 117 102 132 114))
+        (Rect ground $paving (R 125 115 132 123))
+        foreach ($stall in $stallPlots) { Rect ground $woodFloor $stall }
+    )
+    Paint 'market stall backs' @(
+        foreach ($stall in $stallPlots) {
+            @{kind='wall';name=$timber;points=@(for ($x=$stall.x1;$x -le $stall.x2;$x++) { P $x $stall.y1 })}
+        }
+    )
+    Paint 'riverside green' @(
+        (Poly $meadow @(@(36,20),@(47,20),@(50,24),@(49,36),@(44,41),@(35,40)))
+        (Rect ground $paving (R 35 29 44 31))
+        (Rect ground $sand (R 43 25 45 36))
+        (Poly $meadow @(@(141,160),@(155,160),@(158,162),@(158,165),@(140,165)))
+    )
     # Outer wall is stepped; gates remain open at the two bridges and cardinal streets.
     $fort=@()
     for ($x=109;$x -le 172;$x++) { if ($x -lt 132 -or $x -gt 138) { $fort += P $x 12 } }
@@ -233,6 +253,12 @@ try {
         (Doodad $rocks @(@(54,20),@(57,34),@(61,44),@(53,72),@(55,99),@(63,118),@(58,143),@(61,158),@(65,173),@(87,18),@(91,36),@(83,84),@(92,113),@(88,150)))
         (Doodad $tufts @(@(11,22),@(20,24),@(43,23),@(47,32),@(13,59),@(46,72),@(11,84),@(19,121),@(14,134),@(23,151),@(47,169),@(101,34),@(103,47),@(129,45),@(157,48),@(104,68),@(129,93),@(156,122),@(100,153),@(151,174),@(174,171)))
     )
+    $detail+=Doodad $bench @(@(38,28),@(38,32),@(44,34),@(143,162),@(153,162))
+    $detail+=Doodad $flowers @(@(36,25),@(39,25),@(42,26),@(46,32),@(45,38),@(142,161),@(154,161))
+    if ($fountain) { $detail+=Doodad $fountain @(@(143,72),@(40,29)) }
+    if ($hedge) { $detail+=Doodad $hedge @(@(36,22),@(40,22),@(46,22),@(47,37),@(37,38),@(141,164),@(155,164)) }
+    if ($table) { $detail+=@{kind='table';name=$table;points=@((P 119 106),(P 121 106),(P 127 106),(P 129 106),(P 127 115),(P 129 115),(P 120 111))} }
+    else { $detail+=Doodad $bench @(@(119,106),@(127,106),@(127,115),@(120,111)) }
     if ($crate) { $detail+=Doodad $crate @(@(40,46),@(49,46),@(49,52),@(40,107),@(48,107),@(48,117),@(145,88),@(155,88),@(155,94)) }
     if ($barrel) { $detail+=Doodad $barrel @(@(40,83),@(47,83),@(47,92),@(40,135),@(48,135),@(40,151),@(50,151),@(109,75),@(116,90)) }
     if ($table) { $detail+=@{kind='table';name=$table;points=@((P 110 76),(P 113 76),(P 110 85),(P 113 85),(P 110 106),(P 151 106),(P 151 107),(P 115 117))} }
