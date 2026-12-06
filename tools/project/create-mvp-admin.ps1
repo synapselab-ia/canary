@@ -5,8 +5,13 @@ $loginFile = Join-Path $root 'admin-local.txt'
 if (!(Test-Path -LiteralPath $envFile -PathType Leaf)) { throw 'Isolated Render Lab runtime missing.' }
 if (Test-Path -LiteralPath $loginFile) { throw 'Admin credentials file already exists. Do not create another account.' }
 $db = 'mmorpg-render-db-1'
-$labels = docker inspect --format '{{index .Config.Labels "com.docker.compose.project"}}/{{index .Config.Labels "com.docker.compose.service"}}' $db
-if ($LASTEXITCODE -ne 0 -or $labels -ne 'mmorpg-render/db') { throw 'Expected isolated Render Lab database container not found.' }
+# Parse Docker JSON to avoid Windows PowerShell native-command quote stripping.
+$inspectJson = docker inspect $db
+if ($LASTEXITCODE -ne 0) { throw 'Expected isolated Render Lab database container not found.' }
+$containers = @((($inspectJson -join [Environment]::NewLine) | ConvertFrom-Json))
+if ($containers.Count -ne 1) { throw 'Unexpected Docker inspection result.' }
+$labels = $containers[0].Config.Labels
+if ($labels.'com.docker.compose.project' -ne 'mmorpg-render' -or $labels.'com.docker.compose.service' -ne 'db' -or !$containers[0].State.Running) { throw 'Expected running isolated Render Lab database container not found.' }
 # Password is read only inside the DB container, never printed or passed on the host command line.
 function Query([string]$Sql) {
     $Sql | docker exec -i $db sh -c 'export MYSQL_PWD=$MARIADB_PASSWORD; exec mariadb --batch --skip-column-names -u canary_render canary_render'
