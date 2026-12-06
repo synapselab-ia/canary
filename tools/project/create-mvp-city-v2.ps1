@@ -77,7 +77,7 @@ $carpet = Select-Brush carpet @('red carpet','blue carpet','carpet (red)') -Opti
 $fountain = Select-Brush doodad @('fountain','stone fountain','water fountain') -Optional
 $hedge = Select-Brush doodad @('hedge','small hedge','bushes','bush') -Optional
 function P([int]$x,[int]$y) { @{x=$x;y=$y;z=7} }
-function R([int]$x1,[int]$y1,[int]$x2,[int]$y2) { @{x1=$x1;y1=$y1;x2=$x2;y2=$y2} }
+function New-CityRect([int]$x1,[int]$y1,[int]$x2,[int]$y2) { @{x1=$x1;y1=$y1;x2=$x2;y2=$y2} }
 function Rect([string]$kind,[string]$name,$r) {
     @{kind=$kind;name=$name;rect=@{from=(P $r.x1 $r.y1);to=(P $r.x2 $r.y2)}}
 }
@@ -93,36 +93,36 @@ function Lot([string]$name,[string]$floor,[string]$wall,[string]$side,[int]$ex,[
 }
 # A deliberately authored asymmetric plan. Rectangular components form irregular connected footprints.
 $lots = @(
-    (Lot 'Temple of the Crossing' $fineFloor $stoneWall S 147 46 @((R 139 28 155 46),(R 143 23 151 27),(R 136 34 138 41),(R 156 34 158 41)))
-    (Lot 'Council hall' $stoneFloor $stoneWall S 118 44 @((R 108 27 127 44),(R 112 23 123 26)))
-    (Lot 'Bank' $fineFloor $brick S 116 59 @((R 108 54 124 59)))
-    (Lot 'Depot' $stoneFloor $stoneWall N 150 86 @((R 142 86 157 96),(R 148 97 157 99)))
-    (Lot 'The River Lantern Inn' $woodFloor $timber E 124 80 @((R 107 73 124 82),(R 107 83 117 92)))
-    (Lot 'Armorer' $stoneFloor $brick E 116 109 @((R 105 104 116 113)))
-    (Lot 'Apothecary' $woodFloor $timber W 143 109 @((R 143 104 155 114),(R 148 115 155 118)))
-    (Lot 'Provisioner' $woodFloor $timber S 118 121 @((R 112 115 124 121)))
-    (Lot 'Guild hall' $fineFloor $stoneWall N 147 135 @((R 138 135 155 152),(R 143 153 151 155)))
-    (Lot 'Training hall' $stoneFloor $stoneWall N 116 135 @((R 104 135 127 145),(R 104 146 114 152)))
-    (Lot 'East gate watch' $stoneFloor $stoneWall W 166 53 @((R 166 49 175 57)))
-    (Lot 'North gate watch' $stoneFloor $stoneWall E 126 18 @((R 119 15 126 21)))
-    (Lot 'South gate watch' $stoneFloor $stoneWall E 127 163 @((R 119 160 127 166)))
-    (Lot 'East home 1' $woodFloor $timber W 166 77 @((R 166 72 174 82)))
-    (Lot 'East home 2' $woodFloor $brick W 166 91 @((R 166 86 175 96)))
-    (Lot 'East home 3' $woodFloor $timber W 166 108 @((R 166 103 174 113)))
-    (Lot 'East home 4' $woodFloor $brick W 166 119 @((R 166 115 175 123)))
-    (Lot 'East home 5' $woodFloor $timber W 166 141 @((R 166 135 174 147)))
-    (Lot 'East home 6' $woodFloor $timber W 166 154 @((R 166 150 175 158)))
-    (Lot 'Riverside smithy' $stoneFloor $brick W 37 87 @((R 37 80 49 94),(R 42 95 49 99)))
-    (Lot 'North warehouse' $woodFloor $timber W 38 49 @((R 38 44 52 55)))
-    (Lot 'South warehouse' $woodFloor $timber W 38 113 @((R 38 105 51 119)))
-    (Lot 'Fishing lodge' $woodFloor $timber W 38 139 @((R 38 133 50 145)))
-    (Lot 'Boatwright' $woodFloor $timber W 38 155 @((R 38 149 52 161)))
-    (Lot 'West home 1' $woodFloor $timber E 25 36 @((R 15 30 25 41)))
-    (Lot 'West home 2' $woodFloor $brick E 25 49 @((R 17 45 25 55)))
-    (Lot 'West home 3' $woodFloor $timber E 25 76 @((R 14 70 25 82)))
-    (Lot 'West home 4' $woodFloor $timber E 25 91 @((R 15 85 25 97)))
-    (Lot 'West home 5' $woodFloor $brick E 25 110 @((R 13 103 25 116)))
-    (Lot 'Farmstead' $woodFloor $timber E 25 160 @((R 13 155 25 166)))
+    (Lot 'Temple of the Crossing' $fineFloor $stoneWall S 147 46 @((New-CityRect 139 28 155 46),(New-CityRect 143 23 151 27),(New-CityRect 136 34 138 41),(New-CityRect 156 34 158 41)))
+    (Lot 'Council hall' $stoneFloor $stoneWall S 118 44 @((New-CityRect 108 27 127 44),(New-CityRect 112 23 123 26)))
+    (Lot 'Bank' $fineFloor $brick S 116 59 @((New-CityRect 108 54 124 59)))
+    (Lot 'Depot' $stoneFloor $stoneWall N 150 86 @((New-CityRect 142 86 157 96),(New-CityRect 148 97 157 99)))
+    (Lot 'The River Lantern Inn' $woodFloor $timber E 124 80 @((New-CityRect 107 73 124 82),(New-CityRect 107 83 117 92)))
+    (Lot 'Armorer' $stoneFloor $brick E 116 109 @((New-CityRect 105 104 116 113)))
+    (Lot 'Apothecary' $woodFloor $timber W 143 109 @((New-CityRect 143 104 155 114),(New-CityRect 148 115 155 118)))
+    (Lot 'Provisioner' $woodFloor $timber S 118 121 @((New-CityRect 112 115 124 121)))
+    (Lot 'Guild hall' $fineFloor $stoneWall N 147 135 @((New-CityRect 138 135 155 152),(New-CityRect 143 153 151 155)))
+    (Lot 'Training hall' $stoneFloor $stoneWall N 116 135 @((New-CityRect 104 135 127 145),(New-CityRect 104 146 114 152)))
+    (Lot 'East gate watch' $stoneFloor $stoneWall W 166 53 @((New-CityRect 166 49 175 57)))
+    (Lot 'North gate watch' $stoneFloor $stoneWall E 126 18 @((New-CityRect 119 15 126 21)))
+    (Lot 'South gate watch' $stoneFloor $stoneWall E 127 163 @((New-CityRect 119 160 127 166)))
+    (Lot 'East home 1' $woodFloor $timber W 166 77 @((New-CityRect 166 72 174 82)))
+    (Lot 'East home 2' $woodFloor $brick W 166 91 @((New-CityRect 166 86 175 96)))
+    (Lot 'East home 3' $woodFloor $timber W 166 108 @((New-CityRect 166 103 174 113)))
+    (Lot 'East home 4' $woodFloor $brick W 166 119 @((New-CityRect 166 115 175 123)))
+    (Lot 'East home 5' $woodFloor $timber W 166 141 @((New-CityRect 166 135 174 147)))
+    (Lot 'East home 6' $woodFloor $timber W 166 154 @((New-CityRect 166 150 175 158)))
+    (Lot 'Riverside smithy' $stoneFloor $brick W 37 87 @((New-CityRect 37 80 49 94),(New-CityRect 42 95 49 99)))
+    (Lot 'North warehouse' $woodFloor $timber W 38 49 @((New-CityRect 38 44 52 55)))
+    (Lot 'South warehouse' $woodFloor $timber W 38 113 @((New-CityRect 38 105 51 119)))
+    (Lot 'Fishing lodge' $woodFloor $timber W 38 139 @((New-CityRect 38 133 50 145)))
+    (Lot 'Boatwright' $woodFloor $timber W 38 155 @((New-CityRect 38 149 52 161)))
+    (Lot 'West home 1' $woodFloor $timber E 25 36 @((New-CityRect 15 30 25 41)))
+    (Lot 'West home 2' $woodFloor $brick E 25 49 @((New-CityRect 17 45 25 55)))
+    (Lot 'West home 3' $woodFloor $timber E 25 76 @((New-CityRect 14 70 25 82)))
+    (Lot 'West home 4' $woodFloor $timber E 25 91 @((New-CityRect 15 85 25 97)))
+    (Lot 'West home 5' $woodFloor $brick E 25 110 @((New-CityRect 13 103 25 116)))
+    (Lot 'Farmstead' $woodFloor $timber E 25 160 @((New-CityRect 13 155 25 166)))
 )
 # Precompute footprint boundaries and 3-tile openings. No locked doors or shared walls.
 $occupied = @{}
@@ -174,7 +174,7 @@ try {
     # Separate base chunks bound each editor operation.
     for ($y=8;$y -le 183;$y+=44) {
         for ($x=8;$x -le 183;$x+=44) {
-            Paint "terrain $x,$y" @((Rect ground $grass (R $x $y ([Math]::Min(183,$x+43)) ([Math]::Min(183,$y+43)))))
+            Paint "terrain $x,$y" @((Rect ground $grass (New-CityRect $x $y ([Math]::Min(183,$x+43)) ([Math]::Min(183,$y+43)))))
         }
     }
     Paint 'meadows and winding river' @(
@@ -187,31 +187,31 @@ try {
         (Poly $water @(@(99,12),@(106,12),@(109,17),@(106,23),@(100,22),@(97,17)))
     )
     Paint 'roads plazas and crossings' @(
-        (Rect ground $dirt (R 8 62 54 66)); (Rect ground $dirt (R 8 126 63 130))
-        (Rect ground $dirt (R 29 18 33 171)); (Rect ground $dirt (R 34 58 51 61))
-        (Rect ground $dirt (R 34 131 51 134)); (Rect ground $dirt (R 34 162 51 165))
-        (Rect ground $paving (R 94 48 98 158)); (Rect ground $paving (R 133 8 137 183))
-        (Rect ground $paving (R 160 32 164 165))
-        (Rect ground $paving (R 89 62 183 66)); (Rect ground $paving (R 90 126 183 130))
-        (Rect ground $paving (R 97 49 164 53)); (Rect ground $paving (R 98 82 138 85))
-        (Rect ground $paving (R 98 98 164 101)); (Rect ground $paving (R 98 155 164 159))
+        (Rect ground $dirt (New-CityRect 8 62 54 66)); (Rect ground $dirt (New-CityRect 8 126 63 130))
+        (Rect ground $dirt (New-CityRect 29 18 33 171)); (Rect ground $dirt (New-CityRect 34 58 51 61))
+        (Rect ground $dirt (New-CityRect 34 131 51 134)); (Rect ground $dirt (New-CityRect 34 162 51 165))
+        (Rect ground $paving (New-CityRect 94 48 98 158)); (Rect ground $paving (New-CityRect 133 8 137 183))
+        (Rect ground $paving (New-CityRect 160 32 164 165))
+        (Rect ground $paving (New-CityRect 89 62 183 66)); (Rect ground $paving (New-CityRect 90 126 183 130))
+        (Rect ground $paving (New-CityRect 97 49 164 53)); (Rect ground $paving (New-CityRect 98 82 138 85))
+        (Rect ground $paving (New-CityRect 98 98 164 101)); (Rect ground $paving (New-CityRect 98 155 164 159))
         (Poly $stoneFloor @(@(126,57),@(145,57),@(152,62),@(152,78),@(147,84),@(130,84),@(124,77),@(124,63)))
         (Poly $paving @(@(100,102),@(104,102),@(104,114),@(111,114),@(111,124),@(100,124)))
-        (Rect ground $woodFloor (R 50 62 98 66)); (Rect ground $woodFloor (R 52 126 98 130))
-        (Rect ground $woodFloor (R 52 46 60 49)); (Rect ground $woodFloor (R 52 108 66 111))
-        (Rect ground $woodFloor (R 51 136 65 139)); (Rect ground $woodFloor (R 52 153 62 156))
-        (Rect ground $paving (R 145 46 149 49)); (Rect ground $paving (R 116 44 120 49))
-        (Rect ground $paving (R 124 78 132 82)); (Rect ground $paving (R 143 82 153 86))
-        (Rect ground $paving (R 115 130 119 135)); (Rect ground $paving (R 145 130 149 135))
-        (Rect ground $paving (R 117 121 121 126))
+        (Rect ground $woodFloor (New-CityRect 50 62 98 66)); (Rect ground $woodFloor (New-CityRect 52 126 98 130))
+        (Rect ground $woodFloor (New-CityRect 52 46 60 49)); (Rect ground $woodFloor (New-CityRect 52 108 66 111))
+        (Rect ground $woodFloor (New-CityRect 51 136 65 139)); (Rect ground $woodFloor (New-CityRect 52 153 62 156))
+        (Rect ground $paving (New-CityRect 145 46 149 49)); (Rect ground $paving (New-CityRect 116 44 120 49))
+        (Rect ground $paving (New-CityRect 124 78 132 82)); (Rect ground $paving (New-CityRect 143 82 153 86))
+        (Rect ground $paving (New-CityRect 115 130 119 135)); (Rect ground $paving (New-CityRect 145 130 149 135))
+        (Rect ground $paving (New-CityRect 117 121 121 126))
     )
-    $farmOps=@(for ($x=12;$x -le 24;$x+=4) { Rect ground $dirt (R $x 137 ($x+1) 150) })
+    $farmOps=@(for ($x=12;$x -le 24;$x+=4) { Rect ground $dirt (New-CityRect $x 137 ($x+1) 150) })
     Paint 'farmland' $farmOps
     # Open market stalls, set back from the thoroughfare; narrow alleys separate their footprints.
-    $stallPlots=@((R 118 104 122 107),(R 126 104 130 107),(R 126 113 130 116),(R 119 109 122 112))
+    $stallPlots=@((New-CityRect 118 104 122 107),(New-CityRect 126 104 130 107),(New-CityRect 126 113 130 116),(New-CityRect 119 109 122 112))
     Paint 'market courtyard and stalls' @(
-        (Rect ground $paving (R 117 102 132 114))
-        (Rect ground $paving (R 125 115 132 123))
+        (Rect ground $paving (New-CityRect 117 102 132 114))
+        (Rect ground $paving (New-CityRect 125 115 132 123))
         foreach ($stall in $stallPlots) { Rect ground $woodFloor $stall }
     )
     Paint 'market stall backs' @(
@@ -221,8 +221,8 @@ try {
     )
     Paint 'riverside green' @(
         (Poly $meadow @(@(36,20),@(47,20),@(50,24),@(49,36),@(44,41),@(35,40)))
-        (Rect ground $paving (R 35 29 44 31))
-        (Rect ground $sand (R 43 25 45 36))
+        (Rect ground $paving (New-CityRect 35 29 44 31))
+        (Rect ground $sand (New-CityRect 43 25 45 36))
         (Poly $meadow @(@(141,160),@(155,160),@(158,162),@(158,165),@(140,165)))
     )
     # Outer wall is stepped; gates remain open at the two bridges and cardinal streets.
@@ -262,9 +262,9 @@ try {
     if ($crate) { $detail+=Doodad $crate @(@(40,46),@(49,46),@(49,52),@(40,107),@(48,107),@(48,117),@(145,88),@(155,88),@(155,94)) }
     if ($barrel) { $detail+=Doodad $barrel @(@(40,83),@(47,83),@(47,92),@(40,135),@(48,135),@(40,151),@(50,151),@(109,75),@(116,90)) }
     if ($table) { $detail+=@{kind='table';name=$table;points=@((P 110 76),(P 113 76),(P 110 85),(P 113 85),(P 110 106),(P 151 106),(P 151 107),(P 115 117))} }
-    if ($carpet) { $detail+=Rect carpet $carpet (R 145 28 149 39) }
+    if ($carpet) { $detail+=Rect carpet $carpet (New-CityRect 145 28 149 39) }
     Paint 'furniture, gardens and vegetation' @($detail | Where-Object { $_ })
-    Paint 'safe civic areas' @((Flag (R 139 29 155 45)),(Flag (R 126 62 150 81)),(Flag (R 108 28 127 43)),(Flag (R 143 87 156 95)))
+    Paint 'safe civic areas' @((Flag (New-CityRect 139 29 155 45)),(Flag (New-CityRect 126 62 150 81)),(Flag (New-CityRect 108 28 127 43)),(Flag (New-CityRect 143 87 156 95)))
     $null=Tool 'save_town' @{mapId=$id;id=1;name='River Crossing';temple=(P 147 42)}
     $null=Tool 'set_map_properties' @{mapId=$id;separateSpawns=$true;houseFile='river-house.xml';spawnFile='river-monster.xml';npcFile='river-npc.xml';zoneFile='river-zones.xml'}
     New-Item -ItemType Directory -Path $outDir | Out-Null
