@@ -1,0 +1,73 @@
+# Isolated local rendering laboratory. Do not use for the recreational OT.
+# Requires a validated original map, locally prepared datapack, config,
+# schema and seed SQL, plus a private environment file. Do not start before preflight.
+name: mmorpg-render
+services:
+  db:
+    image: mariadb:11.4
+    pull_policy: never
+    environment:
+      MARIADB_DATABASE: canary_render
+      MARIADB_USER: canary_render
+      MARIADB_PASSWORD: "${RENDER_DB_PASSWORD:?Set a private render database password}"
+      MARIADB_ROOT_PASSWORD: "${RENDER_DB_ROOT_PASSWORD:?Set a private render root password}"
+    volumes:
+      - render-db:/var/lib/mysql
+      - type: bind
+        source: "${RENDER_LAB_ROOT:?Set the prepared render runtime directory}/db-init"
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  server:
+    image: mmorpg-canary:local
+    pull_policy: never
+    working_dir: /canary
+    # Bypass the legacy entrypoint that can download the global map.
+    entrypoint: ["/bin/canary"]
+    ports:
+      - "127.0.0.1:7372:7372"
+    volumes:
+      - type: bind
+        source: "${RENDER_LAB_ROOT:?Set the prepared render runtime directory}/config.lua"
+        target: /canary/config.lua
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${RENDER_LAB_ROOT:?Set the prepared render runtime directory}/data-render-lab"
+        target: /canary/data-render-lab
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
+  login-server:
+    image: opentibiabr/login-server:latest
+    pull_policy: never
+    environment:
+      LOGIN_HTTP_PORT: "8088"
+      LOGIN_GRPC_PORT: "9090"
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_DBNAME: canary_render
+      MYSQL_USER: canary_render
+      MYSQL_PASS: "${RENDER_DB_PASSWORD:?Set a private render database password}"
+      SERVER_NAME: Render Lab
+      SERVER_IP: 127.0.0.1
+      SERVER_PORT: "7372"
+      SERVER_LOCATION: BRA
+      RATE_LIMITER_RATE: "2"
+      RATE_LIMITER_BURST: "5"
+    ports:
+      - "127.0.0.1:8288:8088"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  render-db:
