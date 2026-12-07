@@ -1,7 +1,7 @@
 MainWindow
   id: authoralAnatomyWindow
   text: Selecao anatomica | Teste
-  size: 324 368
+  size: 324 400
 
   Label
     id: hint
