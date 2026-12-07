@@ -1,6 +1,6 @@
 # CURRENT: authoral MMORPG checkpoint
 
-Date: 2026-12-07. Status: STAGED / awaiting local read-only preflight. Not deployed.
+Date: 2026-12-07. Status: STAGED / preflight partially executed; corrected script awaiting rerun. Not deployed.
 
 ## Resume point
 - Approved design: class-light, flexible specialization, individual technique and shared discipline proficiency, hybrid combat, simplified anatomy with global HP, optional automatic/manual region selection, multiregion actions, weapon/region accuracy and anatomical armor. Progression curves remain open; AI mapping suspended.
@@ -29,3 +29,7 @@ Operator supplied Windows PowerShell 5.1 output: git status --short --branch sho
 ## Preflight execution policy feedback (2026-12-07)
 
 Operator confirms fast-forward from 4ac7e2fa2 to c613aabf9 and preflight.ps1 exists locally. Windows PowerShell 5.1 blocked execution with PSSecurityException/UnauthorizedAccess before script execution due to execution policy. No preflight checks or runtime changes occurred. Next from C:\MMORPG\canary: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\project\anatomy-probe\preflight.ps1"`. Process-scoped policy only, no permanent machine/user policy change, no administrator privileges or server restart needed. If blocked again, inspect Get-ExecutionPolicy -List rather than weakening system policy. Await full output; opcode allocation/deployment remains blocked.
+
+## Preflight Docker quoting correction (2026-12-07)
+
+Operator confirms preflight launched in Windows PowerShell 5.1 at clean c613aabf9, expected local paths present. Docker ps shows mmorpg-render server Exited (0) 38h, render login up 43h on 8288, render DB healthy; retired mmorpg-dev stopped; otbr server, login and DB running. Original preflight failed at docker inspect Go template because native Windows PowerShell quoting stripped embedded quotes, yielding function com not defined. This is a script defect, not evidence of wrong container labels. No subsequent label/mount or opcode checks ran. Commit fde81e9 replaces inspect templates with private JSON parsing, validates compose labels and bind mount, scans client modules/mods and custom scripts/lib, copies only core scripts/libs from existing stopped or running container into unique temporary directory and removes snapshot after scan. No start/restart, map, DB, configuration or active script changes; raw Docker JSON never printed, report only candidate file paths/line numbers. Heuristic scan is not proof opcode free. Corrected script reviewed but not run on Windows. NEXT (supersedes earlier instructions): from C:\MMORPG\canary, `git pull --ff-only origin development; if ($LASTEXITCODE -eq 0) { powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\project\anatomy-probe\preflight.ps1" }`. Send complete console output. Expect ISOLATED MOUNT VERIFIED and PREFLIGHT COMPLETE; review candidate references before deployment. If actual mount spelling differs, inspect output rather than bypass guard. Do not start render server yet; preserve otbr and mapping hold.
