@@ -92,3 +92,7 @@ rg -n "registerSharedClass\\(L," src/lua
 - Do not post any PR comments/reviews automatically.
 - Only post PR comments/reviews when the user explicitly asks.
 - All PR comments/reviews posted by me must be in English.
+
+## Authoral MMORPG session continuity
+
+For original MMORPG work, read `docs/project/START_HERE.md`, `docs/project/CURRENT.md` and `docs/project/FOUNDATION.md` before modifying anything. `CURRENT.md` is the authoritative authoral checkpoint; `HANDOFF.md` is append-only history of both workstreams. Follow the session bootstrap, isolation rules, test evidence and end-of-turn checkpoint protocol in START_HERE. Do not advance an unverified runtime gate or confuse recreational OT work with the original project. Refresh CURRENT and append HANDOFF on each authoral turn; preserve concurrent work and never assume a prior chat's local commands executed successfully.
