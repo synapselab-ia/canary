@@ -1,21 +1,17 @@
 # CURRENT: authoral MMORPG checkpoint
 
-Date: 2026-12-07. Status: operator confirms bilateral live selection; target-bound anatomy protocol next.
+Date: 2026-12-07. Status: bilateral selection operator-confirmed; target-bound v3 staged and mocked-tested, installation and live test pending.
 
 ## Required bootstrap and isolation
-Read START_HERE.md, FOUNDATION.md, root AGENTS.md; HANDOFF.md append-only history. Preserve original MVP City 001, existing maps/DB and separate recreational OT. AI mapping suspended. Authoral mmorpg-render protocol1511, HTTP login http://127.0.0.1:8288/login, game7372. Recreational otbr1525/8088; retired mmorpg-dev stays stopped. Isolated client workdir C:\MMORPG\art-lab\client-render, profile C:\MMORPG\art-lab\profile-render, exe C:\MMORPG\client-runtime\otclient_dx_x64.exe. Render Tester normal account, password private login-local.txt. No secrets in chat/Git.
-- Approved class-light, individual technique/shared discipline progression, hybrid combat, simplified anatomy/global HP, auto/manual targeting, multi-region abilities, weapon/region accuracy and armor coverage; exact balance provisional. Reusable clickable body-plan inspector, not per-monster UI.
-- v0.3 offline resolver unchanged (4215f40); existing stateless probe installed in isolated data-render-lab/scripts/authoral_anatomy_probe_v1.lua. Live manual nonce2/chest ACK, auto nonce3/none ACK, invalid nonce5 REJECT confirmed; opcode201 reserved shop, opcode240 working. v0.1 head ACK in UI, hide collision; v0.2 dock replacement staged at a1e3dee and operator now says works. No screenshot of v0.2 or full lifecycle evidence yet. Original v1/v2 panel sources preserved. v2 backup/ledger at C:\MMORPG\art-lab\anatomy-panel-v2-backup, original bot loader disabled only in isolated client, bot assets retained.
-- Operator requires separate left/right limbs. New FOUNDATION decision supersedes grouped body regions. 11 regions, single global HP; independent injury/armor state. Left/right from creature perspective. One hit never changes counterpart injury unless explicitly multi-region. No native combat integration yet.
-
-## Bilateral staged changes
-- tools/project/prototype-anatomy-v4.cjs (4555025): expands old grouped weights to sides, preserves total auto weights and fixed action damage allocations, rejects ambiguous legacy groups in new model, independent armor and injury. LowStrike single leg, sweep explicit bilateral arms with split budget; provisional local arm/step penalties and symmetric aggregate, not weapon-hand-specific actual combat. 86 checks passed twice on exact source (including GitHub readback via JS isolate); model example leftfoot 6.849 injury, right absent; second rightfoot adds 6.849 while left unchanged. No HP pools per part. No native runtime impact.
-- tools/project/anatomy-bilateral/server.lua (0243734): versioned v1/v2 allowlists on opcode240. Preserves v1 for old client; v2 allows head/chest/abdomen, leftarm/rightarm, lefthand/righthand, leftleg/rightleg, leftfoot/rightfoot. Echo only; same render scope, char allowlist, max96 bytes, nonce limit, one response per wall-clock second, explicit version ACK/reject. Not target bound.
-- anatomy.lua (4fb61d3): same dock/UI/art, v2 request+response, individual click highlight, anatomical left on right side of frontal diagram. Ten static mapping/version consistency checks passed on GitHub readback. Lua/Windows/runtime not tested this turn.
-- install.ps1 (2035abf): requires all OTClients closed, render stopped, exact container image caf9d77c..., project/service/mount, original server/client hash and v2 ledger. Backs up only two Lua files to C:\MMORPG\art-lab\anatomy-bilateral-backup, writes and verifies new pair, restores on failure, supports rollback. Existing v2 ledger intentionally unchanged; undo bilateral before attempting dock v2 rollback. No bot, art, map, DB or profile changes. No automatic restart; Windows installer not executed.
+Read START_HERE.md, FOUNDATION.md, root AGENTS.md; HANDOFF.md append-only history. Preserve MVP City 001, maps, DB, recreational otbr1525/8088; retired mmorpg-dev stays stopped. AI mapping suspended. Authoral mmorpg-render protocol1511, login http://127.0.0.1:8288/login, game7372. Isolated client workdir C:\MMORPG\art-lab\client-render, profile C:\MMORPG\art-lab\profile-render, exe C:\MMORPG\client-runtime\otclient_dx_x64.exe. Render Tester normal account; private login-local.txt. Separate MVP Administrator GOD account. No secrets in chat/Git.
+- Approved class-light, individual technique/shared discipline progression, hybrid combat, simplified anatomy/global HP, optional auto/manual targeting, multiregion actions, weapon/region accuracy/armor coverage, clickable reusable body plans, independent left/right limbs. Anatomy v4 offline resolver 4555025, 86 checks; no native combat effects.
+- Existing server stateless v1/v2 opcode240 and bilateral dock verified by operator ("deu certo"); no full lifecycle logs. Original probe and panel v1/v2/bilateral staged sources remain. Rollback order target -> bilateral -> dock; all backup directories external to active runtime.
+- V3 target validation staged in tools/project/anatomy-target, server.lua 851f035, anatomy.lua db6f758, install.ps1 8d693ac, tests cc33e0b/ae3c096. Audited actual Canary Creature:getTarget/getId/getHealth/isRemoved/canSee/canSeeCreature, Monster:getType/MonsterType:name and fixture register/parser; actual OTClient attacking change event, getAttackingCreature, isDead/isRemoved. No native engine changes. Same 240 with v1/v2 compatibility. V3 server checks actual attacked ID, visible/live creature and server-defined valid region set, returns profile/ACK/reject; no persisted selection/HP/injury/damage changes. Unknown profile returns none. Client resets target-specific state on change/death/logout, ignores stale nonce and ID incl A-B-A, hides absent regions, manual retry; 180ms grace after attack event, 1250ms cooldown, 3500ms timeout, 250ms local poll. Reuses current graphics.
+- New lab-only monster type definitions Anatomy Sentinel (11 regions, look128) and Anatomy Echo (4 regions head/chest/arms, look48), passive and stationary by config, zero XP/loot/attacks, nonforgeable. No automatic spawn. Register only in data-render-lab. Unknown creatures do not receive invented anatomy. Actual monster registration/spawn, PZ restrictions, visual and protocol behavior unverified.
+- Exact source hashes server 0463eee39e6fe4d3f301a6520d1706085624f359 and client 2444947c123aa0485404471563b7192fe5551817 confirmed locally with git hash-object. Lua 5.4 mock tests executed: 32 server + 45 client passed, harnesses committed with repo-relative source paths. Not actual LuaJIT/OTClient/Canary integration or Windows test. Installer uses exact known stopped image caf9d77c..., labels/bind, existing bilateral hashes and previous backup chain, only changes two Lua files; no automatic start/stop, no maps, DB, profile or bot change.
 
 ## NEXT operator action
-Close all OTClient windows. In Windows PowerShell:
+Close ALL OTClient windows, then in Windows PowerShell:
 ```powershell
 Set-Location "C:\MMORPG\canary"; git status --short --branch; git pull --ff-only origin development
 ```
@@ -23,22 +19,20 @@ Only if clean development and pull succeeds:
 ```powershell
 docker stop mmorpg-render-server-1
 ```
-Then in same PowerShell:
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\project\anatomy-bilateral\install.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\project\anatomy-target\install.ps1"
 ```
-Expect BILATERAL ANATOMY INSTALLED or ALREADY INSTALLED. On error stop, preserve backup and send output; if original files restored, can start original server. After success:
+Expected TARGET ANATOMY INSTALLED or ALREADY INSTALLED. On error preserve backups, do not force, send output. After success:
 ```powershell
 docker start mmorpg-render-server-1
 ```
-Check `docker logs --tail 100 mmorpg-render-server-1` for new marker [AuthoralAnatomyProbeV1] loaded (opcode 240; v1/v2; no combat effects) and Render Lab server online. Launch isolated client:
+```powershell
+docker logs --tail 100 mmorpg-render-server-1
+```
+Expect [AuthoralAnatomyProbeV1] loaded (opcode 240; v1/v2/v3 target validation; no combat effects) and Render Lab server online; inspect any script errors. Launch:
 ```powershell
 Start-Process -FilePath "C:\MMORPG\client-runtime\otclient_dx_x64.exe" -WorkingDirectory "C:\MMORPG\art-lab\client-render" -ArgumentList "--user-dir=C:\MMORPG\art-lab\profile-render"
 ```
-Log in Render Tester protocol1511/8288. Click foot on screen right (Pe E), then foot on screen left (Pe D), with cooldown; only clicked part confirmed green, other neutral. Test arms/hands/legs and auto, close/reopen/minimize/logout reset. Send screenshot and errors. Existing ACK is selection confirmation only, no actual damage. Rollback with clients closed and render server stopped: same installer with -Rollback, then start only render. Never stop recreational OT. If rollback interrupted preserve files/backup and investigate.
-## Subsequent gate
-After verified bilateral live UI, audit attacked-creature event and server authoritative profile, design target-bound protocol with creature ID/valid regions and reset on target switch. Integrate side-specific weapon use and actual damage only after separate reviewed gates; exact mobility/arm penalties provisional. Preserve maps and both worlds. Update CURRENT and append HANDOFF each turn.
-
-## Bilateral live selection confirmed (2026-12-07)
-
-Operator reports successful bilateral upgrade/test (`deu certo`) following instructions to test both feet independently. Treat independent live selection as operator-confirmed; exact screenshot, startup marker, full limb coverage, close/minimize/relog and rejection logs not supplied. Existing v2 bilateral probe still stateless and no combat effects. Do not rerun installer or change working server merely to repeat success. NEXT: audit OTClient attacking-creature change events and Canary authoritative target/creature/profile APIs on actual fork, design versioned target-bound protocol with creature ID, server-authoritative valid regions, pending/confirmed state tied to target generation and reset on switch/death/logout. Proposed panel empty without target, load actual profile on target, clear selection on switch, never transfer injuries between creatures. No new code or runtime changes this turn. Actual injury application, damage integration and exact penalties remain unimplemented; keep separate gate. Preserve both worlds, databases, maps, bot backup, and mapping hold.
+Login 15.11/8288. Use existing MVP Administrator GOD in in-game CHAT (not Ctrl+T/PowerShell), go to a non-PZ attackable area close to Render Tester; spawn one each via /m Anatomy Sentinel and /m Anatomy Echo, move if necessary. Relog Render Tester, attack via Battle. Without target panel blank; Sentinel 11 regions, Echo only 4; individual green ACK; rapid switch clears old selection; cancel native attack clears panel. If profile query races native attack, click Consultar anatomia after cooldown. If spawn/attack fails, send exact messages and screenshot; no force spawn, map or PZ changes. Native attack may inflict native damage, no anatomical consequences yet. No automatic creature spawns and server restart removes temporary creatures. Rollback: close clients, stop only render server, same installer -Rollback, start same server; preserve backup on error. Do not undo older upgrades before target rollback.
+## Following gate
+Verify v3 runtime and UI before any native damage change. Next authoritative session selection state and action-specific resolution, validate actual target at attack time, reconcile v0.2 sustained combat and v0.4 bilateral model; add more body plans incrementally. No real injury state transfer between creatures. Update CURRENT and append HANDOFF each turn.
