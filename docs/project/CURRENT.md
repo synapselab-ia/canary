@@ -1,6 +1,6 @@
 # CURRENT: authoral MMORPG checkpoint
 
-Date: 2026-12-07. Status: operator reports v0.2 dock works; bilateral prototype and protocol upgrade staged, deployment pending.
+Date: 2026-12-07. Status: operator confirms bilateral live selection; target-bound anatomy protocol next.
 
 ## Required bootstrap and isolation
 Read START_HERE.md, FOUNDATION.md, root AGENTS.md; HANDOFF.md append-only history. Preserve original MVP City 001, existing maps/DB and separate recreational OT. AI mapping suspended. Authoral mmorpg-render protocol1511, HTTP login http://127.0.0.1:8288/login, game7372. Recreational otbr1525/8088; retired mmorpg-dev stays stopped. Isolated client workdir C:\MMORPG\art-lab\client-render, profile C:\MMORPG\art-lab\profile-render, exe C:\MMORPG\client-runtime\otclient_dx_x64.exe. Render Tester normal account, password private login-local.txt. No secrets in chat/Git.
@@ -38,3 +38,7 @@ Start-Process -FilePath "C:\MMORPG\client-runtime\otclient_dx_x64.exe" -WorkingD
 Log in Render Tester protocol1511/8288. Click foot on screen right (Pe E), then foot on screen left (Pe D), with cooldown; only clicked part confirmed green, other neutral. Test arms/hands/legs and auto, close/reopen/minimize/logout reset. Send screenshot and errors. Existing ACK is selection confirmation only, no actual damage. Rollback with clients closed and render server stopped: same installer with -Rollback, then start only render. Never stop recreational OT. If rollback interrupted preserve files/backup and investigate.
 ## Subsequent gate
 After verified bilateral live UI, audit attacked-creature event and server authoritative profile, design target-bound protocol with creature ID/valid regions and reset on target switch. Integrate side-specific weapon use and actual damage only after separate reviewed gates; exact mobility/arm penalties provisional. Preserve maps and both worlds. Update CURRENT and append HANDOFF each turn.
+
+## Bilateral live selection confirmed (2026-12-07)
+
+Operator reports successful bilateral upgrade/test (`deu certo`) following instructions to test both feet independently. Treat independent live selection as operator-confirmed; exact screenshot, startup marker, full limb coverage, close/minimize/relog and rejection logs not supplied. Existing v2 bilateral probe still stateless and no combat effects. Do not rerun installer or change working server merely to repeat success. NEXT: audit OTClient attacking-creature change events and Canary authoritative target/creature/profile APIs on actual fork, design versioned target-bound protocol with creature ID, server-authoritative valid regions, pending/confirmed state tied to target generation and reset on switch/death/logout. Proposed panel empty without target, load actual profile on target, clear selection on switch, never transfer injuries between creatures. No new code or runtime changes this turn. Actual injury application, damage integration and exact penalties remain unimplemented; keep separate gate. Preserve both worlds, databases, maps, bot backup, and mapping hold.
