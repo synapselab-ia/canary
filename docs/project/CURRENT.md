@@ -21,3 +21,7 @@ In PowerShell from C:\MMORPG\canary, run git status --short --branch and git bra
 
 ## Known gaps
 No opcode reservation confirmed, no runtime deploy, no client panel, no actual hit validation, no Windows execution. Need collision audit and operator preflight output first. Do not repeat previously rejected mapping work or use recreational runtime as a shortcut. Keep the complete history in HANDOFF.md; update this file every authoral turn.
+
+## Preflight operator feedback (2026-12-07)
+
+Operator supplied Windows PowerShell 5.1 output: git status --short --branch shows clean development tracking origin/development. Two commands were accidentally concatenated as `git branch -vvgit pull --ff-only origin development`; Git rejected unknown switch g, so pull did not run and preflight.ps1 was not found locally. No runtime changes or preflight evidence. Next exact single-line command from C:\MMORPG\canary: `git pull --ff-only origin development; if ($LASTEXITCODE -eq 0) { .\tools\project\anatomy-probe\preflight.ps1 }`. Await full output, stop on error; never reset or restart services. Prefer copyable one-line commands with explicit separators and success guards for PowerShell 5.1.
