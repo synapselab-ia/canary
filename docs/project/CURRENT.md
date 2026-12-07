@@ -1,6 +1,6 @@
 # CURRENT: authoral MMORPG checkpoint
 
-Date: 2026-12-07. Status: bilateral selection operator-confirmed; target-bound v3 staged and mocked-tested, installation and live test pending.
+Date: 2026-12-07. Status: target-bound v3 live test operator-confirmed; authoritative per-creature anatomy state next.
 
 ## Required bootstrap and isolation
 Read START_HERE.md, FOUNDATION.md, root AGENTS.md; HANDOFF.md append-only history. Preserve MVP City 001, maps, DB, recreational otbr1525/8088; retired mmorpg-dev stays stopped. AI mapping suspended. Authoral mmorpg-render protocol1511, login http://127.0.0.1:8288/login, game7372. Isolated client workdir C:\MMORPG\art-lab\client-render, profile C:\MMORPG\art-lab\profile-render, exe C:\MMORPG\client-runtime\otclient_dx_x64.exe. Render Tester normal account; private login-local.txt. Separate MVP Administrator GOD account. No secrets in chat/Git.
@@ -48,3 +48,7 @@ Operator pasted PowerShell output showing anatomy-target/install.ps1 line 13 rej
 ## Client reopened for target validation (2026-12-07)
 
 Operator says the client is open after prior installer guard issue. Installation success and v3 startup marker not explicitly supplied; do not assert deployment verified yet. NEXT in game: login MVP Administrator on isolated 1511/8288, use normal chat `/m Anatomy Sentinel` and `/m Anatomy Echo` outside protection zone; relog Render Tester, attack Sentinel via Battle, select leftfoot, switch attack to Echo, verify previous confirmation clears and only head/chest/leftarm/rightarm appear. Cancel attack and verify blank panel. If spawning fails, report exact message and inspect target installer result/startup logs. No new executable or runtime changes, no new tests executed. Rat draft remains inactive. Preserve both servers, maps, DB and backup chain.
+
+## Target-bound live validation reported successful (2026-12-07)
+
+Operator reports success (`deu certo!!`) after testing target-bound v3 with Sentinel/Echo, independent region selection and target switch. Treat target-bound UI/profile behavior as operator-confirmed, not exhaustive runtime validation: exact startup logs, screenshots, cancel/death/logout/rejection evidence not supplied. NEXT: audit server creature lifecycle, damage and readback APIs; stage isolated authoritative per-creature injury state keyed by live creature identity (never species/name alone), initialized at zero, validated region keys, bounded severity 0..100, cleanup on death/removal/logout as appropriate, and target-correlated snapshots to client. Begin with explicitly labelled no-native-damage simulation/testing, then separate reviewed native damage integration gate. Proposed provisional visual scale intact 0, mild 1–24, moderate 25–49, severe 50–74, critical 75–100; green selection contour distinct from injury fill. Exact thresholds/colors and accumulation/recovery formulas not approved final balance. Preserve global HP, existing v3, backup chain, maps, databases and separate recreational OT. Rat draft remains inactive. No new code, runtime changes or tests this turn.
