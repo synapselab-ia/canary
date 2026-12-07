@@ -1,6 +1,6 @@
 # CURRENT: authoral MMORPG checkpoint
 
-Date: 2026-12-07. Status: PREFLIGHT PASSED / guarded installer ready / not deployed.
+Date: 2026-12-07. Status: operator reports server online / installation and module load not independently verified / roundtrip pending.
 
 ## Resume point
 - Read START_HERE.md, FOUNDATION.md, AGENTS.md before changes. HANDOFF.md retains history. AI mapping suspended, preserve existing MVP city and both worlds.
@@ -25,3 +25,7 @@ Rollback if probe causes startup issue: stop only render server if running, run 
 2. In Ctrl+T client terminal, after confirming correct world and opcode availability, register callback `ProtocolGame.registerExtendedOpcode(240, function(protocol, opcode, buffer) print(buffer) end)`; stop on registration conflict, never unregister other module callbacks. Send `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|1|manual|chest")`; expect anatomy:v1|ack|1|manual|chest. Wait >1s between requests; auto request nonce2 region none, invalid manual region nonce3 expect reject. Remove own callback only. Verify handshake outer0x32 subopcode0 if no response. No real selection or damage changes.
 3. After positive/negative roundtrip evidence, implement isolated client panel with pending/confirmed state, version/nonce/logout cleanup. Reconcile v0.2/v0.3 before native damage integration.
 - No live deployment, handshake, startup, local installer run, or roundtrip confirmed yet. Maintain separate recreational OT 1525 / 8088 and retired stack stopped. Refresh CURRENT and append HANDOFF each turn.
+
+## Operator reports online (2026-12-07)
+
+Operator reports `online` after instructions to install and start existing mmorpg-render server. Treat as operator-reported online only: installer output, probe load marker, current container logs, and login/roundtrip not supplied. Next: `docker logs --tail 150 mmorpg-render-server-1 2>&1 | Select-String "AuthoralAnatomyProbe|online|error"`; require exact `[AuthoralAnatomyProbeV1] loaded (opcode 240; no combat effects)` and no related errors. If missing, inspect install state and current startup logs before proceeding. Launch isolated executable with `Start-Process -FilePath "C:\MMORPG\client-runtime\otclient_dx_x64.exe" -WorkingDirectory "C:\MMORPG\art-lab\client-render" -ArgumentList "--user-dir=C:\MMORPG\art-lab\profile-render"`; protocol1511, URL http://127.0.0.1:8288/login, port8288, HTTP login, Render Tester. In Ctrl+T verify paths and character, then register callback 240, send nonce1 manual chest, nonce2 auto none, nonce3 manual invalid with >1s intervals, expect ACK/ACK/REJECT. Unregister only own callback if registration succeeded. No real damage or preference changes. Await full log and terminal output. No assistant runtime modifications; preserve otbr and maps.
