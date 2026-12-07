@@ -1,6 +1,6 @@
 # CURRENT: authoral MMORPG checkpoint
 
-Date: 2026-12-07. Status: server online, isolated client and request submission observed / ACK not visible / roundtrip pending.
+Date: 2026-12-07. Status: first live manual request/ACK confirmed / automatic and rejection tests pending.
 
 ## Resume point
 - Read START_HERE.md, FOUNDATION.md, AGENTS.md before changes. HANDOFF.md retains history. AI mapping suspended, preserve existing MVP city and both worlds.
@@ -41,3 +41,7 @@ Operator screenshot confirms isolated client workdir C:/MMORPG/art-lab/client-re
 ## Probe account correction (2026-12-07)
 
 Operator confirms wrong account was used for the probe, consistent with Render Tester allowlist; Render Tester is on separate normal-player account renderlab@localhost.local, MVP Administrator on distinct admin account. Retrieve original private password locally from render runtime login-local.txt; never share credentials in chat or Git. Log out admin and enter Render Tester on 1511/8288 in same isolated client process. Keep existing callback or replace own callback with visible terminal addLine per preceding checkpoint, send nonce2/manual/chest, await ACK; if client restarted register callback directly rather than unregister unknown callback. No code/runtime changes. Roundtrip still pending.
+
+## First live anatomy protocol round-trip passed (2026-12-07)
+
+Operator supplied exact live OTClient terminal evidence: `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|2|manual|chest")` -> `anatomy:v1|ack|2|manual|chest`. First successful round-trip on isolated authoral 1511 runtime confirmed by operator. Correct account resolved prior lack of response; do not change server or opcode. Verified live manual request parsing, allowlist and response transport, not real targeting/damage or full protocol validation. NEXT in same OTClient Ctrl+T terminal: send `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|3|auto|none")` expected `anatomy:v1|ack|3|auto|none`; then wait more than one second and send `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|4|manual|invalid")` expected `anatomy:v1|reject|4|invalid`. Return actual responses. Only after both pass, unregister own temporary callback and scope isolated OTClient panel with auto/manual region controls, version/nonce pending/confirmed state, timeout/logout cleanup and collision-safe registration. Probe does not persist target preference or alter combat. Preserve existing server/map/DB and recreational OT; mapping suspended. No new executable code or runtime edits in this turn.
