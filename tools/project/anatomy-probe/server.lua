@@ -4,12 +4,13 @@ if DATA_DIRECTORY ~= "data-render-lab" then
     return
 end
 
-local OPCODE = 201 -- candidate only; deployment blocked until local collision audit
+local OPCODE = 240 -- private extended subopcode; installer checks local conflicts
 local NAME = "Render Tester"
 local lastSecond = nil
 local regions = { head=true, chest=true, abdomen=true, arms=true, hands=true, legs=true, feet=true }
 
 local function reply(player, text)
+    if type(player.isUsingOtClient) ~= "function" or not player:isUsingOtClient() then return false end
     local msg = NetworkMessage()
     msg:addByte(0x32)
     msg:addByte(OPCODE)
@@ -42,4 +43,4 @@ function login.onLogin(player)
     return true
 end
 login:register()
-print("[AuthoralAnatomyProbeV1] loaded (no combat effects)")
+print("[AuthoralAnatomyProbeV1] loaded (opcode 240; no combat effects)")
