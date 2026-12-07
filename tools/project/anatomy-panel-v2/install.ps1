@@ -72,10 +72,17 @@ $botManifest = Join-Path $mods 'game_bot\bot.otmod'
 if (!(Test-Path -LiteralPath $botManifest -PathType Leaf)) { throw 'Bot module missing. No changes.' }
 $botText = [IO.File]::ReadAllText($botManifest)
 if ($botText -match '(?im)^\s*autoload\s*:\s*true\b') { throw 'Bot autoloads independently. Review before disabling.' }
+# Do not disable a module another manifest explicitly depends on.
+foreach ($tree in @((Join-Path $client 'modules'),$mods)) {
+    foreach ($manifest in @(Get-ChildItem -LiteralPath $tree -Recurse -File -Filter '*.otmod')) {
+        if ($manifest.FullName -eq $loader -or $manifest.FullName -eq $botManifest) { continue }
+        if ([IO.File]::ReadAllText($manifest.FullName) -match '(?m)^[^#\r\n]*\bgame_bot\b') { throw "Other manifest references game_bot: $($manifest.FullName)" }
+    }
+}
 
 $stage = Join-Path $lab ('anatomy-v2-stage-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
-$backed = $false; $movedOld = $false; $movedNew = $false; $loaderChanged = $false
+$backed = $false; $movedOld = $false; $movedNew = $false; $loaderChanged = $false; $preserveStage = $false
 try {
     foreach ($name in $files) { [IO.File]::Copy((Join-Path $PSScriptRoot $name),(Join-Path $stage $name),$false) }
     & (Join-Path $PSScriptRoot 'build-art.ps1') -OutputDirectory (Join-Path $stage 'art')
@@ -112,8 +119,8 @@ try {
             if (Test-Path -LiteralPath $originalLoader) { Remove-Item -LiteralPath $originalLoader }
             Remove-Item -LiteralPath $backup
         }
-    } catch { throw "Upgrade failed and recovery interrupted. Preserve backup and stage: $backup / $stage. $($_.Exception.Message)" }
+    } catch { $preserveStage = $true; throw "Upgrade failed and recovery interrupted. Preserve backup and stage: $backup / $stage. $($_.Exception.Message)" }
     throw $failure
 } finally {
-    if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+    if (!$preserveStage -and (Test-Path -LiteralPath $stage)) { Remove-Item -LiteralPath $stage -Recurse -Force }
 }
