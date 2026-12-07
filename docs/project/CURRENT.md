@@ -1,6 +1,6 @@
 # CURRENT: authoral MMORPG checkpoint
 
-Date: 2026-12-07. Status: first live manual request/ACK confirmed / automatic and rejection tests pending.
+Date: 2026-12-07. Status: manual and automatic live request/ACK confirmed / invalid request rejection pending.
 
 ## Resume point
 - Read START_HERE.md, FOUNDATION.md, AGENTS.md before changes. HANDOFF.md retains history. AI mapping suspended, preserve existing MVP city and both worlds.
@@ -45,3 +45,7 @@ Operator confirms wrong account was used for the probe, consistent with Render T
 ## First live anatomy protocol round-trip passed (2026-12-07)
 
 Operator supplied exact live OTClient terminal evidence: `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|2|manual|chest")` -> `anatomy:v1|ack|2|manual|chest`. First successful round-trip on isolated authoral 1511 runtime confirmed by operator. Correct account resolved prior lack of response; do not change server or opcode. Verified live manual request parsing, allowlist and response transport, not real targeting/damage or full protocol validation. NEXT in same OTClient Ctrl+T terminal: send `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|3|auto|none")` expected `anatomy:v1|ack|3|auto|none`; then wait more than one second and send `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|4|manual|invalid")` expected `anatomy:v1|reject|4|invalid`. Return actual responses. Only after both pass, unregister own temporary callback and scope isolated OTClient panel with auto/manual region controls, version/nonce pending/confirmed state, timeout/logout cleanup and collision-safe registration. Probe does not persist target preference or alter combat. Preserve existing server/map/DB and recreational OT; mapping suspended. No new executable code or runtime edits in this turn.
+
+## Automatic targeting ACK confirmed (2026-12-07)
+
+Operator provided live terminal evidence: nonce3 auto/none request -> `anatomy:v1|ack|3|auto|none`. Automatic and manual positive roundtrips confirmed. Operator pasted nonce4 manual/invalid command with no visible execution prompt or response; rejection not yet proven. Possible rate-limit suppression (one response per wall-clock second) or command not submitted; no confirmed cause. NEXT: in same OTClient Ctrl+T, after interval, submit `g_game.getProtocolGame():sendExtendedOpcode(240, "anatomy:v1|req|5|manual|invalid")` and return exact output; expect `anatomy:v1|reject|5|invalid`. Once confirmed, remove own temporary callback and proceed to isolated client panel per previous checkpoint. No executable code, server, DB or map changes. Keep recreational OT separate and AI mapping suspended.
