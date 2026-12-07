@@ -36,6 +36,7 @@ MiniWindow
     text: Anatomia
 
   MiniWindowContents
+    always-show-vertical-scrollbar: false
     Label
       id: profileTitle
       anchors.top: parent.top
