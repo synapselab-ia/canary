@@ -1,0 +1,272 @@
+AnatomyPiece < UIButton
+  focusable: false
+  phantom: false
+  image-smooth: true
+  image-auto-resize: false
+  image-color: #b6c2c8
+  $hover !disabled:
+    opacity: 0.83
+
+MiniWindow
+  id: authoralAnatomyDock
+  height: 390
+  width: 168
+  &save: false
+  draggable: false
+
+  UIWidget
+    id: miniwindowIcon
+    anchors.top: miniwindowHeader.top
+    anchors.left: miniwindowHeader.left
+    margin-left: 4
+    margin-top: 2
+    size: 12 12
+    image-source: art/icon
+    phantom: true
+
+  Label
+    id: miniwindowTitle
+    anchors.top: miniwindowHeader.top
+    anchors.left: miniwindowHeader.left
+    margin-left: 20
+    margin-top: 2
+    height: 13
+    font: verdana-11px-monochrome
+    color: #e6e4dc
+    text: Anatomia
+
+  MiniWindowContents
+    always-show-vertical-scrollbar: false
+    Label
+      id: profileTitle
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      height: 15
+      text-align: center
+      color: #c7cecd
+      text: HUMANOIDE / TESTE
+
+    Button
+      id: auto
+      anchors.top: profileTitle.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 3
+      margin-left: 3
+      margin-right: 3
+      height: 23
+      text: Automatico
+
+    Panel
+      id: figure
+      anchors.top: auto.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 5
+      size: 154 254
+      background-color: #171e24
+      border-width: 1
+      border-color: #39464e
+
+      AnatomyPiece
+        id: head
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 54
+        margin-top: 2
+        size: 46 48
+        image-source: art/head
+
+      AnatomyPiece
+        id: chest
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 40
+        margin-top: 52
+        size: 74 57
+        image-source: art/chest
+
+      AnatomyPiece
+        id: abdomen
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 54
+        margin-top: 110
+        size: 46 45
+        image-source: art/abdomen
+
+      AnatomyPiece
+        id: armL
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 14
+        margin-top: 53
+        size: 25 83
+        image-source: art/armL
+
+      AnatomyPiece
+        id: armR
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 115
+        margin-top: 53
+        size: 25 83
+        image-source: art/armR
+
+      AnatomyPiece
+        id: handL
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 10
+        margin-top: 137
+        size: 23 29
+        image-source: art/handL
+
+      AnatomyPiece
+        id: handR
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 121
+        margin-top: 137
+        size: 23 29
+        image-source: art/handR
+
+      AnatomyPiece
+        id: legL
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 49
+        margin-top: 156
+        size: 27 77
+        image-source: art/legL
+
+      AnatomyPiece
+        id: legR
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 78
+        margin-top: 156
+        size: 27 77
+        image-source: art/legR
+
+      AnatomyPiece
+        id: footL
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 37
+        margin-top: 234
+        size: 39 19
+        image-source: art/footL
+
+      AnatomyPiece
+        id: footR
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 78
+        margin-top: 234
+        size: 39 19
+        image-source: art/footR
+
+      AnatomyPiece
+        id: ratHead
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 48
+        margin-top: 6
+        size: 58 63
+        image-source: rat-art/ratHead
+
+      AnatomyPiece
+        id: ratChest
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 44
+        margin-top: 70
+        size: 66 61
+        image-source: rat-art/ratChest
+
+      AnatomyPiece
+        id: ratBelly
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 34
+        margin-top: 132
+        size: 86 60
+        image-source: rat-art/ratBelly
+
+      AnatomyPiece
+        id: ratForeR
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 9
+        margin-top: 71
+        size: 34 49
+        image-source: rat-art/ratForeR
+
+      AnatomyPiece
+        id: ratForeL
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 111
+        margin-top: 71
+        size: 34 49
+        image-source: rat-art/ratForeL
+
+      AnatomyPiece
+        id: ratHindR
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 2
+        margin-top: 134
+        size: 31 51
+        image-source: rat-art/ratHindR
+
+      AnatomyPiece
+        id: ratHindL
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 121
+        margin-top: 134
+        size: 31 51
+        image-source: rat-art/ratHindL
+
+      AnatomyPiece
+        id: ratTail
+        visible: false
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-left: 39
+        margin-top: 193
+        size: 82 61
+        image-source: rat-art/ratTail
+
+    Label
+      id: confirmed
+      anchors.top: figure.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 5
+      height: 17
+      text-align: center
+      color: #82d9b9
+      text: Confirmado: nenhum
+
+    Label
+      id: status
+      anchors.top: confirmed.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 2
+      height: 27
+      text-wrap: true
+      text-align: center
+      color: #bbc3c5
+      text: Nenhuma selecao confirmada
