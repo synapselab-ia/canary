@@ -150,6 +150,8 @@ function show()
             child(id):setTooltip(names[selected])
         end
         window:setup()
+        window.onClose = function() if button then button:setOn(false) end end
+        window.onOpen = function() if button then button:setOn(true) end end
         for _, id in ipairs({"toggleFilterButton","contextMenuButton","newWindowButton","lockButton"}) do
             local w = child(id)
             if w then w:setVisible(false) end
