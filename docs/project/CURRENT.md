@@ -1,0 +1,23 @@
+# CURRENT: authoral MMORPG checkpoint
+
+Date: 2026-12-07. Status: STAGED / awaiting local read-only preflight. Not deployed.
+
+## Resume point
+- Approved design: class-light, flexible specialization, individual technique and shared discipline proficiency, hybrid combat, simplified anatomy with global HP, optional automatic/manual region selection, multiregion actions, weapon/region accuracy and anatomical armor. Progression curves remain open; AI mapping suspended.
+- Offline v0.3 in tools/project/prototype-anatomy.cjs (4215f40); 177 JS assertions previously passed. v0.1/v0.2 preserved. No native combat integration.
+- First integration goal: a no-damage client -> server -> client message, not a full UI or combat patch.
+- Canary commits 9a86012 (staged tools/project/anatomy-probe/server.lua), f3c1882 (read-only preflight.ps1). No OTClient repo changes. Probe uses tentative subopcode 201, outer 0x32, protocol namespace anatomy:v1. Candidate allocation is not confirmed. Source is OUTSIDE loaded scripts and must remain there until preflight is reviewed.
+- Lua handler checks DATA_DIRECTORY == data-render-lab, only Render Tester receives event, strict max 96-byte request, up to 9-digit nonce, one response per server wall-clock second, allowlisted modes and regions. No combat or persistence. Uses NetworkMessage rather than assuming Player:sendExtendedOpcode. Local mocked Lua 5.4 run of equivalent handler logic: 17 assertions passed (valid auto/manual, frame fields, login restriction, reject invalid modes/regions, rate limit, wrong sender/opcode, malformed and oversized data). Not tested with actual Canary/LuaJIT or client. PowerShell preflight not locally executed.
+- Runtime baseline: mmorpg-render 1511 (8288 login / 7372 game) with isolated pack/client. otbr 1525 untouched. Do not restart either yet.
+
+## Next operator action, read-only
+In PowerShell from C:\MMORPG\canary, run git status --short --branch and git branch -vv. Only if clean development tracking its own remote, git pull --ff-only origin development. Run .\tools\project\anatomy-probe\preflight.ps1 and return the console output (redact any secrets if present). If local branch/dirty state differs, stop; do not reset. Script prints commit, container labels/ports/mounts and opcode references; it never starts or restarts a service. Candidate scan is heuristic, not proof; inspect referenced declarations, client mods and actual core/runtime scripts for alias/hex conflicts. If server stopped, core scan remains pending; review before deployment.
+
+## Subsequent gated steps
+1. Verify exact bind mount and client workdir/profile, current image and login world; confirm Render Tester still exists without changing DB; confirm subopcode free on both runtime sides. If not, allocate a reviewed free opcode and update both sides/docs. Check server has matching Lua API and preamble (outer 0x32/subopcode0); client send gate enables only after receiving subopcode0.
+2. After review, create a narrowly guarded installer copying the staged server.lua only to the verified isolated pack scripts path, no overwrite or database changes. Define file hash and rollback (remove only exact probe file and restart only existing render server, never recreate DB). Obtain baseline startup logs and normal login before test. Use exact explicit compose project/environment/file, no otbr.
+3. Client terminal test: verify g_resources paths, protocol 1511 and login URL 8288. Register callback with ProtocolGame.registerExtendedOpcode(201, function(protocol, opcode, buffer) print(buffer) end) only after collision review; registration error must stop, never unregister somebody else's callback. g_game.getProtocolGame():sendExtendedOpcode(201, "anatomy:v1|req|1|manual|chest"). Expect anatomy:v1|ack|1|manual|chest. Wait more than one second between separate manual test commands. Test auto request 2, invalid region request 3, and observe exact ACK/REJECT. Remove only own callback after test. These commands are planned, not executed; verify terminal print visibility and handshake if no response. No actual anatomical preference or damage is changed by probe.
+4. Once round trip and negative test proven, build an isolated actual panel with pending/confirmed state, version/nonce and logout cleanup. Then integrate authoritative targeting and v0.2/v0.3 models; no damage integration until approved test gate.
+
+## Known gaps
+No opcode reservation confirmed, no runtime deploy, no client panel, no actual hit validation, no Windows execution. Need collision audit and operator preflight output first. Do not repeat previously rejected mapping work or use recreational runtime as a shortcut. Keep the complete history in HANDOFF.md; update this file every authoral turn.
