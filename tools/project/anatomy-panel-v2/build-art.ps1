@@ -10,19 +10,19 @@ foreach ($shape in $shapes) {
     $name = [string]$shape[0]
     $w = [int]$shape[4]; $h = [int]$shape[5]
     $scale = 2
-    $bmp = New-Object Drawing.Bitmap ($w*$scale),($h*$scale),([Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $bmp = [Drawing.Bitmap]::new(($w*$scale),($h*$scale),[Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [Drawing.Graphics]::FromImage($bmp)
-    $path = New-Object Drawing.Drawing2D.GraphicsPath
+    $path = [Drawing.Drawing2D.GraphicsPath]::new()
     $brush = $null; $outline = $null; $line = $null
     try {
         $g.Clear([Drawing.Color]::Transparent)
         $g.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
         $g.ScaleTransform($scale,$scale)
-        [Drawing.PointF[]]$pts = @($shape[6] | ForEach-Object { New-Object Drawing.PointF ([single]$_[0]),([single]$_[1]) })
+        [Drawing.PointF[]]$pts = @($shape[6] | ForEach-Object { [Drawing.PointF]::new([single]$_[0],[single]$_[1]) })
         $path.AddPolygon($pts)
-        $brush = New-Object Drawing.Drawing2D.LinearGradientBrush (New-Object Drawing.RectangleF 0,0,$w,$h),([Drawing.Color]::FromArgb(255,222,226,229)),([Drawing.Color]::FromArgb(255,67,79,86)),([Drawing.Drawing2D.LinearGradientMode]::ForwardDiagonal)
-        $outline = New-Object Drawing.Pen ([Drawing.Color]::FromArgb(255,238,242,244)),([single]0.85)
-        $line = New-Object Drawing.Pen ([Drawing.Color]::FromArgb(190,51,65,72)),([single]1.15)
+        $brush = [Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.RectangleF]::new(0,0,$w,$h),[Drawing.Color]::FromArgb(255,222,226,229),[Drawing.Color]::FromArgb(255,67,79,86),[Drawing.Drawing2D.LinearGradientMode]::ForwardDiagonal)
+        $outline = [Drawing.Pen]::new([Drawing.Color]::FromArgb(255,238,242,244),[single]0.85)
+        $line = [Drawing.Pen]::new([Drawing.Color]::FromArgb(190,51,65,72),[single]1.15)
         $g.FillPath($brush,$path)
         $g.DrawPath($outline,$path)
         foreach ($seg in $shape[7]) { $g.DrawLine($line,[single]$seg[0],[single]$seg[1],[single]$seg[2],[single]$seg[3]) }
@@ -34,7 +34,7 @@ foreach ($shape in $shapes) {
 }
 # The button has its own icon (20x20), derived from original head artwork.
 $src = [Drawing.Image]::FromFile((Join-Path $OutputDirectory 'head.png'))
-$icon = New-Object Drawing.Bitmap 20,20
+$icon = [Drawing.Bitmap]::new(20,20)
 $g = [Drawing.Graphics]::FromImage($icon)
 try { $g.Clear([Drawing.Color]::Transparent); $g.DrawImage($src,2,0,16,20); $icon.Save((Join-Path $OutputDirectory 'icon.png'),[Drawing.Imaging.ImageFormat]::Png) }
 finally { $g.Dispose(); $icon.Dispose(); $src.Dispose() }
