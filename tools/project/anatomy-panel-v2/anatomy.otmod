@@ -1,0 +1,10 @@
+Module
+  name: authoral_anatomy
+  description: Docked anatomical target demonstration
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1100
+  reloadable: false
+  scripts: [ anatomy ]
+  @onLoad: init()
+  @onUnload: terminate()
