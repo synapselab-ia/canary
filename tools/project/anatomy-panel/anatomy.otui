@@ -1,0 +1,117 @@
+MainWindow
+  id: authoralAnatomyWindow
+  text: Selecao anatomica | Teste
+  size: 324 368
+
+  Label
+    id: hint
+    text: Protocolo v1 - sem efeito no combate
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 18
+    text-align: center
+    color: #c9c9c9
+
+  Button
+    id: auto
+    text: Automatico
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 10
+    margin-top: 46
+    size: 280 28
+
+  Button
+    id: head
+    text: Cabeca
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 93
+    margin-top: 86
+    size: 114 28
+
+  Button
+    id: arms
+    text: Bracos
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 10
+    margin-top: 123
+    size: 77 28
+
+  Button
+    id: chest
+    text: Torax
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 93
+    margin-top: 123
+    size: 114 28
+
+  Button
+    id: hands
+    text: Maos
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 213
+    margin-top: 123
+    size: 77 28
+
+  Button
+    id: abdomen
+    text: Abdomen
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 93
+    margin-top: 160
+    size: 114 28
+
+  Button
+    id: legs
+    text: Pernas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 93
+    margin-top: 197
+    size: 114 28
+
+  Button
+    id: feet
+    text: Pes
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 93
+    margin-top: 234
+    size: 114 28
+
+  Label
+    id: confirmed
+    text: Confirmado: nenhum
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 269
+    height: 18
+    text-align: center
+    color: #a7dcbf
+
+  Label
+    id: status
+    text: Nenhuma selecao confirmada
+    anchors.top: confirmed.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 18
+    text-align: center
+    color: #d8d8d8
+
+  Button
+    id: hide
+    text: Ocultar
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 4
+    size: 100 25
