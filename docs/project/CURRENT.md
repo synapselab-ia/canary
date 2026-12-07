@@ -25,3 +25,7 @@ No opcode reservation confirmed, no runtime deploy, no client panel, no actual h
 ## Preflight operator feedback (2026-12-07)
 
 Operator supplied Windows PowerShell 5.1 output: git status --short --branch shows clean development tracking origin/development. Two commands were accidentally concatenated as `git branch -vvgit pull --ff-only origin development`; Git rejected unknown switch g, so pull did not run and preflight.ps1 was not found locally. No runtime changes or preflight evidence. Next exact single-line command from C:\MMORPG\canary: `git pull --ff-only origin development; if ($LASTEXITCODE -eq 0) { .\tools\project\anatomy-probe\preflight.ps1 }`. Await full output, stop on error; never reset or restart services. Prefer copyable one-line commands with explicit separators and success guards for PowerShell 5.1.
+
+## Preflight execution policy feedback (2026-12-07)
+
+Operator confirms fast-forward from 4ac7e2fa2 to c613aabf9 and preflight.ps1 exists locally. Windows PowerShell 5.1 blocked execution with PSSecurityException/UnauthorizedAccess before script execution due to execution policy. No preflight checks or runtime changes occurred. Next from C:\MMORPG\canary: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\project\anatomy-probe\preflight.ps1"`. Process-scoped policy only, no permanent machine/user policy change, no administrator privileges or server restart needed. If blocked again, inspect Get-ExecutionPolicy -List rather than weakening system policy. Await full output; opcode allocation/deployment remains blocked.
