@@ -2,13 +2,14 @@ AnatomyPiece < UIButton
   focusable: false
   phantom: false
   image-smooth: true
+  image-auto-resize: false
   image-color: #b6c2c8
   $hover !disabled:
     opacity: 0.83
 
 MiniWindow
   id: authoralAnatomyDock
-  height: 374
+  height: 390
   width: 168
   &save: false
   draggable: false
